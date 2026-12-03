@@ -100,7 +100,7 @@ export const menu: MenuItem[] = [
     "description": "Smooth espresso with steamed milk",
     "price": 240,
     "category": "Coffee",
-    "image": "/images/menu/caffe-latte.webp",
+    "image": "/images/cafe/latte.webp",
     "veg": true
   },
   {
@@ -433,7 +433,7 @@ export const menu: MenuItem[] = [
     "description": "Rich chocolate shake with a nutty flavour.",
     "price": 245,
     "category": "Juices & Shakes",
-    "image": "/images/menu/rich-ferrero-chocolate-shake.webp",
+    "image": "/images/cafe/shake.webp",
     "veg": true
   },
   {

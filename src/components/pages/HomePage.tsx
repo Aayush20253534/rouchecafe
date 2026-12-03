@@ -54,7 +54,7 @@ export function HomePage() {
 
         <div className="trc-home-feature-grid">
           <article className="trc-chef-card">
-            <Photo src={PHOTOS.salad} alt="Illustrative plated café dish" className="trc-chef-photo"/>
+            <Photo src={PHOTOS.special} alt="Illustrative plated café dish" className="trc-chef-photo"/>
             <div className="trc-chef-content">
               <span className="script">Chef&apos;s Special</span>
               <h3>MADE FOR EVERY CRAVING</h3>
@@ -80,7 +80,7 @@ export function HomePage() {
         </div>
         <CoffeeBeanRule/>
         <div className="trc-gallery-strip">
-          {[PHOTOS.interior, PHOTOS.cappuccino, PHOTOS.brownie, PHOTOS.cafe, PHOTOS.interior2, PHOTOS.icedCoffee].map((src, index) => (
+          {[PHOTOS.hero, PHOTOS.coffee, PHOTOS.team, PHOTOS.shake].map((src, index) => (
             <Link href="/gallery" key={src + index} aria-label={"View café gallery photograph " + (index + 1)}>
               <Photo src={src} alt={"Café gallery preview " + (index + 1)} />
             </Link>
@@ -90,7 +90,7 @@ export function HomePage() {
 
       <section className="trc-home-booking" aria-labelledby="trc-home-booking-title">
         <div className="trc-home-booking-photo" aria-hidden="true">
-          <Photo src={PHOTOS.interior2} alt="" />
+          <Photo src={PHOTOS.hero} alt="" />
         </div>
         <div className="page-width trc-home-booking-inner">
           <div className="trc-home-booking-copy">

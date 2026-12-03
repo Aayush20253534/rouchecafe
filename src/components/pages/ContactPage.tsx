@@ -46,7 +46,7 @@ export function ContactPage() {
           eyebrow="Get in Touch"
           title="Contact Us"
           description="We'd love to hear from you. Whether it's a reservation, an order enquiry, a celebration or a general question, our team is here to help."
-          image={PHOTOS.cappuccino}
+          image={PHOTOS.coffee}
         >
           <a href={waLink("Hello The Rouché Café, I would like to get in touch.")}
             target="_blank" rel="noopener noreferrer" className="btn btn-green">
@@ -67,7 +67,7 @@ export function ContactPage() {
 
       <section className="page-width trc-contact-main" aria-labelledby="trc-contact-form-title">
         <div className="trc-contact-image">
-          <Photo src={PHOTOS.cafe} alt="Illustrative warm café interior"/>
+          <Photo src={PHOTOS.team} alt="The Rouché Café team at the counter"/>
           <span>More photos will be added after the café shares its official collection.</span>
         </div>
 

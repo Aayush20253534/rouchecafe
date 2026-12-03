@@ -16,7 +16,7 @@ const ICONS = {
   Ambience: Armchair,
   Food: CakeSlice,
   Beverages: Coffee,
-  Events: CalendarDays,
+  Team: Users,
   Celebrations: Users,
 } as const;
 
@@ -74,7 +74,7 @@ export function GalleryPage() {
           eyebrow="Our Gallery"
           title="A Glimpse of The Rouché Café"
           description="Explore the atmosphere, flavours and special moments that make café visits worth remembering."
-          image={PHOTOS.galleryHero}
+          image={PHOTOS.hero}
         />
       </div>
 
@@ -92,10 +92,6 @@ export function GalleryPage() {
           })}
         </nav>
 
-        <div className="trc-gallery-preview-note" role="note">
-          <Info size={19} aria-hidden="true"/>
-          <span>Preview photography only. The café&apos;s own images will replace these examples when supplied.</span>
-        </div>
 
         <div className="trc-gallery-status" role="status" aria-live="polite">
           {visible.length} {visible.length === 1 ? "photo" : "photos"} in {category === "All" ? "the gallery" : category}

@@ -12,7 +12,7 @@ const DESCRIPTIONS: Record<PageKey, string> = {
   about: "Learn about The Rouché Café in Prayagraj, a welcoming place for coffee, food and spending time together.",
   menu: "Explore coffee, mocktails, Indian mains, pizzas, thalis and desserts with prices at The Rouché Café in Prayagraj.",
   reservation: "Request a table at The Rouché Café in Prayagraj through WhatsApp. Preferred dates and times require confirmation by café staff.",
-  gallery: "Explore an illustrative gallery for The Rouché Café. Official café photos will be published as they become available.",
+  gallery: "Explore the open-air seating, meet the team behind the counter, and see the drinks at The Rouché Café in Prayagraj.",
   blog: "The Rouché Café journal will feature confirmed café news, coffee stories and events in Prayagraj.",
   contact: "Contact The Rouché Café in Prayagraj, Uttar Pradesh by phone or WhatsApp. Open our official Google Maps location.",
   cart: "Review selected café menu items in your shopping cart.",

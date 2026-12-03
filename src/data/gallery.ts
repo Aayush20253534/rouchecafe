@@ -1,40 +1,23 @@
 import { PHOTOS } from "@/lib/photos";
 
-export type GalleryCategory = "All" | "Ambience" | "Food" | "Beverages" | "Events" | "Celebrations";
+export type GalleryCategory = "All" | "Ambience" | "Team" | "Beverages";
 export type GalleryItem = {
   id: string;
   category: Exclude<GalleryCategory, "All">;
   src: string;
   alt: string;
   caption: string;
-  /** All current photos are illustrative until the café supplies its actual images. */
   placeholder: boolean;
 };
 
-export const GALLERY_CATEGORIES: readonly GalleryCategory[] = [
-  "All", "Ambience", "Food", "Beverages", "Events", "Celebrations",
-];
+export const GALLERY_CATEGORIES: readonly GalleryCategory[] = ["All", "Ambience", "Team", "Beverages"];
 
-/**
- * Temporary photography. Replace with /images/gallery/*.webp when the client
- * sends real photos. IDs remain stable to support filtering and lightbox keys.
- */
 export const GALLERY_ITEMS: readonly GalleryItem[] = [
-  { id: "interior-main", category: "Ambience", src: PHOTOS.interior, alt: "Illustrative café interior with dining tables", caption: "A cozy café setting", placeholder: true },
-  { id: "cappuccino", category: "Beverages", src: PHOTOS.cappuccino, alt: "Illustrative cappuccino photograph", caption: "Coffee moments", placeholder: true },
-  { id: "chocolate-dessert", category: "Food", src: PHOTOS.brownie, alt: "Illustrative chocolate dessert", caption: "Sweet indulgence", placeholder: true },
-  { id: "pasta", category: "Food", src: PHOTOS.pasta, alt: "Illustrative pasta dish", caption: "Comfort food", placeholder: true },
-  { id: "cake", category: "Celebrations", src: PHOTOS.cake, alt: "Illustrative cake photograph", caption: "Celebration treats", placeholder: true },
-  { id: "cafe-seating", category: "Ambience", src: PHOTOS.interior2, alt: "Illustrative café seating", caption: "A relaxed corner", placeholder: true },
-  { id: "iced-coffee", category: "Beverages", src: PHOTOS.icedCoffee, alt: "Illustrative iced coffee", caption: "Refreshing sips", placeholder: true },
-  { id: "fresh-plate", category: "Food", src: PHOTOS.salad, alt: "Illustrative plated food", caption: "Fresh flavours", placeholder: true },
-  { id: "pastry", category: "Food", src: PHOTOS.croissant, alt: "Illustrative buttery pastry", caption: "Freshly baked", placeholder: true },
-  { id: "warm-interior", category: "Ambience", src: PHOTOS.cafe, alt: "Illustrative warm coffee shop", caption: "A warm welcome", placeholder: true },
-  { id: "friends", category: "Events", src: PHOTOS.group, alt: "Illustrative group gathering", caption: "Gather together", placeholder: true },
-  { id: "matcha", category: "Beverages", src: PHOTOS.matcha, alt: "Illustrative matcha beverage", caption: "Something different", placeholder: true },
-  { id: "pancakes", category: "Food", src: PHOTOS.pancakes, alt: "Illustrative breakfast plate", caption: "Morning favourites", placeholder: true },
-  { id: "birthday", category: "Celebrations", src: PHOTOS.cake, alt: "Illustrative celebration cake", caption: "Special occasions", placeholder: true },
-  { id: "coffee-cup", category: "Beverages", src: PHOTOS.coffee, alt: "Illustrative coffee cup", caption: "Crafted with care", placeholder: true },
+  { id: "exterior", category: "Ambience", src: PHOTOS.hero, alt: "The illuminated Rouché Café sign above its open-air seating", caption: "The café after sunset", placeholder: false },
+  { id: "team", category: "Team", src: PHOTOS.team, alt: "The café team at the service counter under the green awning", caption: "Behind the counter", placeholder: false },
+  { id: "shake", category: "Beverages", src: PHOTOS.shake, alt: "A shake being poured into a chocolate-lined glass", caption: "The chocolate pour", placeholder: false },
+  { id: "latte", category: "Beverages", src: PHOTOS.coffee, alt: "Heart-shaped latte art in a white coffee cup", caption: "Latte art", placeholder: false },
+  { id: "patio", category: "Ambience", src: PHOTOS.patio, alt: "Illustrated view of the wicker hanging chair on the patio", caption: "Patio detail · AI illustration", placeholder: true },
 ];
 
 export function filterGallery(category: GalleryCategory): GalleryItem[] {

@@ -11,9 +11,9 @@ const values = [
 ];
 
 const moments = [
-  { image: PHOTOS.interior2, title: "Your Coffee Corner", text: "Find your perfect spot, whether it is a quiet moment alone or a productive work session." },
-  { image: PHOTOS.group, title: "Good Food, Great Company", text: "Share delicious meals, laughter and unforgettable moments with friends and family." },
-  { image: PHOTOS.cake, title: "Sweet Endings", text: "From classic desserts to signature creations, every bite is a celebration." },
+  { image: PHOTOS.hero, title: "Your Coffee Corner", text: "Find your perfect spot, whether it is a quiet moment alone or a productive work session." },
+  { image: PHOTOS.team, title: "Good Food, Great Company", text: "Share delicious meals, laughter and unforgettable moments with friends and family." },
+  { image: PHOTOS.brownie, title: "Sweet Endings", text: "From classic desserts to signature creations, every bite is a celebration." },
 ];
 
 const promises = [
@@ -32,7 +32,7 @@ export function AboutPage() {
           eyebrow="A Little About Us"
           title="MORE THAN JUST A CAFÉ"
           description="At The Rouché Café, we believe in warm hospitality, artisan coffee and thoughtfully prepared food. We are more than just a café — a place where good people, great conversations and delicious flavours come together."
-          image={PHOTOS.interior}
+          image={PHOTOS.team}
         />
         <nav aria-label="Breadcrumb" className="trc-about-breadcrumb">
           <Link href="/">HOME</Link><span aria-hidden="true"> / </span><span aria-current="page">ABOUT US</span>
@@ -41,8 +41,8 @@ export function AboutPage() {
 
       <section className="section page-width trc-about-story" aria-labelledby="trc-about-story-title">
         <div className="trc-story-images">
-          <Photo src={PHOTOS.cappuccino} alt="Barista pouring coffee" className="trc-story-coffee"/>
-          <Photo src={PHOTOS.group} alt="Friends meeting over food and coffee" className="trc-story-friends"/>
+          <Photo src={PHOTOS.coffee} alt="Heart-shaped latte art" className="trc-story-coffee"/>
+          <Photo src={PHOTOS.team} alt="The café team behind the counter" className="trc-story-friends"/>
           <BotanicalSprig className="trc-botanical trc-story-sprig"/>
         </div>
         <div className="trc-story-copy">
@@ -87,7 +87,7 @@ export function AboutPage() {
 
       <section className="trc-about-promise" aria-labelledby="trc-about-promise-title">
         <div className="trc-promise-photo">
-          <Photo src={PHOTOS.cafe} alt="Coffee and food served in a welcoming café"/>
+          <Photo src={PHOTOS.team} alt="The Rouché Café service counter"/>
         </div>
         <div className="trc-promise-copy">
           <CoffeeBeanRule/>
@@ -115,7 +115,7 @@ export function AboutPage() {
       </section>
 
       <section className="trc-about-cta" aria-labelledby="trc-about-cta-title">
-        <Photo src={PHOTOS.interior2} alt="Café seating ready for visitors"/>
+        <Photo src={PHOTOS.hero} alt="Café seating ready for visitors"/>
         <div className="trc-about-cta-content">
           <CoffeeBeanRule/>
           <h2 id="trc-about-cta-title">YOUR TABLE IS WAITING</h2>

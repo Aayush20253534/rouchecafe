@@ -12,7 +12,7 @@ test("gallery has stable unique identifiers and every category is filterable", (
     const result = filterGallery(category);
     assert.ok(result.every((item) => category === "All" || item.category === category));
   }
-  assert.ok(GALLERY_ITEMS.every((item) => item.placeholder));
+  assert.ok(GALLERY_ITEMS.some((item) => !item.placeholder));
 });
 
 test("blog deliberately starts without invented posts", () => {

@@ -58,7 +58,7 @@ export function ReservationPage() {
           eyebrow="Reserve Your Table"
           title="Book My Table"
           description="Planning a casual meetup, work session, birthday celebration or a special evening? Request your table at The Rouché Café."
-          image={PHOTOS.interior}
+          image={PHOTOS.hero}
         >
           <div className="trc-reservation-hero-features">
             <div><CalendarDays size={29} aria-hidden="true"/><strong>Quick & Easy</strong><small>Booking request</small></div>
@@ -70,7 +70,7 @@ export function ReservationPage() {
 
       <section className="page-width trc-reservation-layout" aria-labelledby="trc-reservation-title">
         <div className="trc-reservation-media">
-          <Photo src={PHOTOS.interior2} alt="A warm and welcoming café dining area"/>
+          <Photo src={PHOTOS.hero} alt="A warm and welcoming café dining area"/>
           <div className="trc-reservation-occasions">
             <span className="script">Perfect For</span>
             <div>
