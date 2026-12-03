@@ -8,7 +8,7 @@ import {
   Truck, UtensilsCrossed, X,
   type LucideIcon,
 } from "lucide-react";
-import { CAFE, PHOTOS, categories, menu } from "@/lib/site";
+import { CAFE, categories, menu } from "@/lib/site";
 import { filterMenu, cartItemCount, cartSubtotal, type MenuFilter } from "@/lib/menu-utils";
 import type { Cart } from "@/types/cart";
 import { FeatureStrip, Hero, ButtonLink, SectionHeading, Photo } from "@/components/ui/CafePrimitives";
@@ -108,7 +108,7 @@ export function MenuPage({ add, cart, change }: Props) {
           eyebrow="OUR MENU"
           title="Explore Our Signature Menu"
           description="A delightful selection of artisan coffees, freshly prepared meals, and irresistible desserts."
-          image={PHOTOS.coffee}
+          image="/images/cafe/menu-heart-latte.webp"
         >
           <ButtonLink href="#browse"><ShoppingBag size={18} aria-hidden="true"/> ORDER ONLINE <ArrowRight size={18} aria-hidden="true"/></ButtonLink>
           <ButtonLink href="/reservation" light><Coffee size={18} aria-hidden="true"/> DINE AT CAFÉ</ButtonLink>
