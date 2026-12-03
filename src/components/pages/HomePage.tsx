@@ -16,7 +16,7 @@ export function HomePage() {
           eyebrow="Good Coffee, Brighter Days"
           title="THE ROUCHÉ CAFÉ"
           description="A cozy café and restaurant where great food, artisan coffee, and warm ambience come together for perfect moments."
-          image={PHOTOS.hero}
+          image="/images/rouche-cafe-hero.png"
           center
         >
           <ButtonLink href="/menu">EXPLORE MENU <ArrowRight size={17} aria-hidden="true"/></ButtonLink>
