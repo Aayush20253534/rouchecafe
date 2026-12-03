@@ -260,3 +260,29 @@
 @media(prefers-reduced-motion:reduce){
  .trc-gallery-item img,.trc-gallery-photo-caption,.trc-gallery-photo-expand{transition:none}
 }
+
+.trc-contact-page .hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  align-items: center;
+  padding: 0;
+}
+.trc-contact-page .hero-copy { width: 100%; }
+.trc-contact-page .hero-image {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.42;
+}
+.trc-contact-page .hero-image img { object-fit: cover; object-position: 50% 65%; }
+.trc-contact-page .hero-image::after {
+  background: linear-gradient(to right, var(--cream), transparent 9%);
+}
+@media (max-width: 700px) {
+  .trc-contact-page .hero { grid-template-columns: 1fr; }
+  .trc-contact-page .hero-image { aspect-ratio: 1.12; }
+  .trc-contact-page .hero-image::after {
+    background: linear-gradient(to bottom, var(--cream), transparent 10%);
+  }
+}

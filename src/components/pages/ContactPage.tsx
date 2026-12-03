@@ -46,7 +46,7 @@ export function ContactPage() {
           eyebrow="Get in Touch"
           title="Contact Us"
           description="We'd love to hear from you. Whether it's a reservation, an order enquiry, a celebration or a general question, our team is here to help."
-          image={PHOTOS.coffee}
+          image="/images/cafe/contact-entrance.webp"
         >
           <a href={waLink("Hello The Rouché Café, I would like to get in touch.")}
             target="_blank" rel="noopener noreferrer" className="btn btn-green">
