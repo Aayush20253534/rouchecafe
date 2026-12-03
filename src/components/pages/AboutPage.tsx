@@ -32,7 +32,7 @@ export function AboutPage() {
           eyebrow="A Little About Us"
           title="MORE THAN JUST A CAFÉ"
           description="At The Rouché Café, we believe in warm hospitality, artisan coffee and thoughtfully prepared food. We are more than just a café — a place where good people, great conversations and delicious flavours come together."
-          image={PHOTOS.team}
+          image="/images/cafe/about-team.webp"
         />
         <nav aria-label="Breadcrumb" className="trc-about-breadcrumb">
           <Link href="/">HOME</Link><span aria-hidden="true"> / </span><span aria-current="page">ABOUT US</span>
