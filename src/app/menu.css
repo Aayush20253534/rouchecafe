@@ -220,3 +220,25 @@
 @media(prefers-reduced-motion:reduce) {
  .trc-product-card,.trc-product-photo img { transition: none; }
 }
+
+/* Fit the fade to the photograph, including its responsive edges. */
+.trc-menu-page .hero-image {
+  left: auto;
+  height: 100%;
+  aspect-ratio: 1672 / 941;
+  width: auto;
+  max-width: 64%;
+}
+.trc-menu-page .hero-image img {
+  object-fit: cover;
+  object-position: right center;
+  mask-image: linear-gradient(90deg, transparent, #0004 12%, #000d 34%, black 52%);
+}
+.trc-menu-page .hero-image::after { display: none; }
+@media (max-width: 680px) {
+  .trc-menu-page .hero { padding-bottom: min(56.28vw, 330px); }
+  .trc-menu-page .hero-image { width: 100%; max-width: none; height: min(56.28vw, 330px); }
+  .trc-menu-page .hero-image img {
+    mask-image: linear-gradient(180deg, transparent, #0009 9%, black 21%);
+  }
+}
