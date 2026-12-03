@@ -80,3 +80,69 @@ a, button, input, select, textarea, summary { -webkit-tap-highlight-color: rgba(
   html, :where(*) { scroll-behavior:auto!important; }
   :where(*) { animation-duration:.01ms!important; transition-duration:.01ms!important; }
 }
+
+/* Stack the copy and original photograph on phone-sized screens. */
+@media (max-width: 767px) {
+  #main .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0;
+    min-height: 0;
+  }
+  #main .hero .hero-copy {
+    width: 100%;
+    min-width: 0;
+    padding: 32px clamp(16px, 5vw, 34px) 20px;
+  }
+  #main .hero .hero-image {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    aspect-ratio: auto;
+  }
+  #main .hero .hero-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+    mask-image: linear-gradient(to bottom, transparent, black 9%);
+  }
+  #main .hero .hero-image::after { display: none; }
+  #main .hero-actions { flex-wrap: wrap; }
+  #main .hero-actions .btn { min-width: 0; min-height: 44px; }
+  .trc-menu-page .trc-product-photo,
+  .trc-home .trc-signature-photo { height: auto; aspect-ratio: 1; }
+  .trc-product-photo img, .trc-signature-photo img,
+  .trc-gallery-item img, .trc-cart-item > img,
+  .trc-order-summary-item img { object-fit: contain; }
+  .trc-gallery-item { background: var(--cream); }
+  .trc-contact-page .trc-contact-image { height: auto; min-height: 0; }
+  .trc-contact-image img, .trc-reservation-media > img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .trc-product-quantity { height: auto; }
+  .trc-product-quantity button, .trc-product-add { min-height: 44px; }
+  .trc-menu-mobile-cart { bottom: max(10px, env(safe-area-inset-bottom)); }
+}
+@media (max-width: 767px) {
+  .footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-main > div, .feature > div { min-width: 0; }
+  .footer-brand > em { white-space: normal; }
+  .footer-main nav a { min-height: 32px; }
+  .trc-promise-photo { height: auto; min-height: 0; }
+  .trc-promise-photo img { display: block; height: auto; }
+  .trc-moment-cards img, .trc-gallery-strip img { object-fit: contain; }
+  .feature-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .feature { min-width: 0; }
+}
+@media (max-width: 380px) {
+  .footer-brand { grid-column: 1 / -1; }
+  .feature { gap: 6px; padding-inline: 4px; }
+  .hero-actions .btn { white-space: normal; }
+}
