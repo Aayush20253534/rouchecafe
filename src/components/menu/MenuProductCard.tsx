@@ -8,13 +8,22 @@ import { Photo } from "@/components/ui/CafePrimitives";
 
 type Props = {
   item: MenuItem;
+  cartQuantity: number;
   favourite: boolean;
   onFavouriteToggle: (id: string) => void;
   onAdd: (id: string, quantity?: number) => void;
 };
 
-export function MenuProductCard({ item, favourite, onFavouriteToggle, onAdd }: Props) {
-  const [quantity, setQuantity] = useState(1);
+export function MenuProductCard({ item, cartQuantity, favourite, onFavouriteToggle, onAdd }: Props) {
+  const [pending, setPending] = useState(0);
+  const toAdd = Math.min(pending, 99 - cartQuantity);
+  const quantity = cartQuantity + toAdd;
+
+  function confirmAddition() {
+    if (toAdd === 0) return;
+    onAdd(item.id, toAdd);
+    setPending(0);
+  }
 
   return (
     <article className="trc-product-card">
@@ -44,8 +53,8 @@ export function MenuProductCard({ item, favourite, onFavouriteToggle, onAdd }: P
           <div className="trc-product-quantity" aria-label={"Quantity for " + item.name}>
             <button
               type="button"
-              disabled={quantity <= 1}
-              onClick={() => setQuantity((previous) => Math.max(1, previous - 1))}
+              disabled={toAdd === 0}
+              onClick={() => setPending(toAdd - 1)}
               aria-label={"Decrease " + item.name + " quantity"}
             >
               <Minus size={15} aria-hidden="true"/>
@@ -54,15 +63,15 @@ export function MenuProductCard({ item, favourite, onFavouriteToggle, onAdd }: P
             <button
               type="button"
               disabled={quantity >= 99}
-              onClick={() => setQuantity((previous) => Math.min(99, previous + 1))}
+              onClick={() => setPending(toAdd + 1)}
               aria-label={"Increase " + item.name + " quantity"}
             >
               <Plus size={15} aria-hidden="true"/>
             </button>
           </div>
-          <button type="button" className="trc-product-add" onClick={() => onAdd(item.id, quantity)}>
+          <button type="button" className="trc-product-add" disabled={toAdd === 0} onClick={confirmAddition}>
             <ShoppingBag size={15} aria-hidden="true"/>
-            Add to Cart
+            {toAdd > 0 ? `Add ${toAdd} to Cart` : cartQuantity > 0 ? `${cartQuantity} in Cart` : "Add to Cart"}
           </button>
         </div>
       </div>

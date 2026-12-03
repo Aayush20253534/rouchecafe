@@ -95,7 +95,8 @@
 .trc-product-quantity output { display: inline-block; text-align: center; min-width: 16px; }
 .trc-product-add { display: inline-flex; align-items: center; justify-content: center; gap: 7px; width: 100%; min-height: 32px; padding: 5px 8px; background: var(--forest); color: #fff9ec; font-size: 11px; font-weight: 600; border: 1px solid #bd8c35; border-radius: 8px; }
 .trc-product-add svg { color: #f4bc62; }
-.trc-product-add:hover { background: #0a5b3c; }
+.trc-product-add:disabled { opacity: .65; cursor: default; }
+.trc-product-add:hover:enabled { background: #0a5b3c; }
 .trc-menu-empty { min-height: 270px; padding: 34px 20px; border: 1px dashed #d9b995; border-radius: 14px; background: #fff9f2; display: flex; align-items: center; flex-direction: column; justify-content: center; text-align: center; }
 .trc-menu-empty>svg { color: var(--gold); }
 .trc-menu-empty h3 { font-size: 27px; margin: 11px 0 5px; }

@@ -230,6 +230,7 @@ export function MenuPage({ add, cart, change }: Props) {
                         <MenuProductCard
                           key={item.id}
                           item={item}
+                          cartQuantity={cart[item.id] ?? 0}
                           onAdd={add}
                           favourite={favourites.includes(item.id)}
                           onFavouriteToggle={toggleFavourite}
