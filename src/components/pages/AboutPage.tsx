@@ -87,7 +87,7 @@ export function AboutPage() {
 
       <section className="trc-about-promise" aria-labelledby="trc-about-promise-title">
         <div className="trc-promise-photo">
-          <Photo src="/images/cafe/promise-night.webp" alt="The illuminated Rouché Café sign above the open-air seating at night"/>
+          <Photo src="/images/cafe/promise-midnight.webp" alt="The illuminated Rouché Café sign above the open-air seating at night"/>
         </div>
         <div className="trc-promise-copy">
           <CoffeeBeanRule/>
