@@ -5,7 +5,7 @@ import { FeatureStrip, Hero, Photo, SectionHeading, ButtonLink } from "@/compone
 import { BotanicalSprig, CoffeeBeanRule } from "@/components/ui/CafeDecorations";
 import { QuickTableRequest } from "@/components/pages/QuickTableRequest";
 
-const signatureItems = [menu[4], menu[14], menu[1], menu[9], menu[15]];
+const signatureItems = menu.filter((item) => ["flat-white", "paneer-tikka-sandwich", "pink-sauce-pasta", "royal-thali", "sizzler-brownie"].includes(item.id));
 
 export function HomePage() {
   return (
@@ -50,12 +50,7 @@ export function HomePage() {
             </article>
           ))}
         </div>
-        {CAFE.demoMenu && (
-          <p className="demo-note trc-signature-disclaimer">
-            <Info size={16} aria-hidden="true"/>
-            Sample dishes, images and prices shown for design preview only. Final menu will be added after café approval.
-          </p>
-        )}
+
 
         <div className="trc-home-feature-grid">
           <article className="trc-chef-card">

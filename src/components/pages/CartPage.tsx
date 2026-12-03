@@ -39,7 +39,7 @@ export function CartPage({ cart, change, clear, add }: Props) {
         {CAFE.demoMenu && (
           <p className="trc-order-demo-note" role="note">
             <Info size={19} aria-hidden="true"/>
-            This cart uses illustrative food items and prices. WhatsApp food ordering is disabled until the café approves its actual menu.
+            You can review your selections here. Online food ordering is currently unavailable.
           </p>
         )}
         <div className="trc-cart-layout">

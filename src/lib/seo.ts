@@ -10,7 +10,7 @@ export const PRIVATE_ROUTES = ["/cart", "/checkout"] as const;
 const DESCRIPTIONS: Record<PageKey, string> = {
   home: "Discover The Rouché Café in Prayagraj, Uttar Pradesh. Explore our café atmosphere, refreshments and WhatsApp table reservation requests.",
   about: "Learn about The Rouché Café in Prayagraj, a welcoming place for coffee, food and spending time together.",
-  menu: "Browse the sample menu layout for The Rouché Café, Prayagraj. Final dishes and prices are being confirmed by the café.",
+  menu: "Explore coffee, mocktails, Indian mains, pizzas, thalis and desserts with prices at The Rouché Café in Prayagraj.",
   reservation: "Request a table at The Rouché Café in Prayagraj through WhatsApp. Preferred dates and times require confirmation by café staff.",
   gallery: "Explore an illustrative gallery for The Rouché Café. Official café photos will be published as they become available.",
   blog: "The Rouché Café journal will feature confirmed café news, coffee stories and events in Prayagraj.",
@@ -41,7 +41,6 @@ export function productionBaseUrl(raw = process.env.NEXT_PUBLIC_SITE_URL): URL |
  */
 export function shouldIndex(route: PageKey, configuredUrl: URL | null = productionBaseUrl()): boolean {
   if (!configuredUrl || route === "cart" || route === "checkout") return false;
-  if (route === "menu" && CAFE.demoMenu) return false;
   if (route === "gallery" && !GALLERY_ITEMS.some((item) => !item.placeholder)) return false;
   if (route === "blog" && BLOG_POSTS.length === 0) return false;
   return true;

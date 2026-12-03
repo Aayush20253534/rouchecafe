@@ -83,7 +83,7 @@ export function MenuCartPreview({
             <MessageCircle size={26} aria-hidden="true"/>
             <div>
               <strong>Place your order via WhatsApp</strong>
-              <p>{CAFE.demoMenu ? "Preview the order flow now. Actual food ordering will open after menu verification." : "Review your items at checkout before sending the order to the café."}</p>
+              <p>{CAFE.demoMenu ? "Review your selections in the cart." : "Review your items at checkout before sending the order to the café."}</p>
             </div>
           </div>
         </div>

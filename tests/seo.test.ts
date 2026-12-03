@@ -25,7 +25,7 @@ test("only approved public routes are indexable", () => {
   assert.equal(shouldIndex("contact", base), true);
   assert.equal(shouldIndex("cart", base), false);
   assert.equal(shouldIndex("checkout", base), false);
-  assert.equal(shouldIndex("menu", base), false);
+  assert.equal(shouldIndex("menu", base), true);
   assert.equal(shouldIndex("gallery", base), false);
   assert.equal(shouldIndex("blog", base), false);
   assert.equal(shouldIndex("home", null), false);

@@ -82,7 +82,7 @@ export function CheckoutPage({ cart }: Props) {
       <div className="page-width trc-checkout-intro">
         {CAFE.demoMenu && (
           <p className="trc-order-demo-note" role="note"><Info size={20} aria-hidden="true"/>
-            This is a checkout preview with unverified sample menu prices. You can review an example request, but food-order messages cannot be sent until the final menu is approved.
+            Review your selections below. Online food ordering is currently unavailable.
           </p>
         )}
         {!hasItems && (
@@ -229,7 +229,7 @@ export function CheckoutPage({ cart }: Props) {
                 {CAFE.demoMenu ? (
                   <div role="note" className="trc-order-preview-blocked">
                     <Info size={21} aria-hidden="true"/>
-                    WhatsApp food-order submission is disabled while sample menu prices are shown.
+                    Online food ordering is currently unavailable.
                   </div>
                 ) : message && consent ? (
                   <a

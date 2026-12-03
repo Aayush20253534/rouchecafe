@@ -24,9 +24,7 @@ type Props = {
 
 const FILTERS: { label: MenuFilter; icon: LucideIcon | null }[] = [
   { label: "All", icon: null },
-  { label: "Bestseller", icon: Sparkles },
   { label: "Veg", icon: Leaf },
-  { label: "Non-Veg", icon: Flame },
 ];
 
 const CATEGORY_ICONS: Record<string, LucideIcon> = {
@@ -38,7 +36,7 @@ const CATEGORY_ICONS: Record<string, LucideIcon> = {
   "Burgers & Sandwiches": Sandwich,
   "Desserts & Bakery": CakeSlice,
   "Chef's Special": ChefHat,
-  "Combos & Offers": Gift,
+  "Rouché Combo": Gift,
 };
 
 const FAVOURITES_KEY = "rouche-menu-favourites";
@@ -127,15 +125,7 @@ export function MenuPage({ add, cart, change }: Props) {
         <SectionHeading eyebrow="OUR MENU" title="Browse & Order Your Favourites" />
         <CoffeeBeanRule className="trc-menu-heading-rule"/>
 
-        {CAFE.demoMenu && (
-          <div className="trc-menu-demo" role="note">
-            <Info size={21} aria-hidden="true" />
-            <div>
-              <strong>Menu preview only</strong>
-              <p>Food names, photos and prices are temporary examples from the design. You can explore the cart, but WhatsApp food-order submission remains disabled until the real menu is confirmed.</p>
-            </div>
-          </div>
-        )}
+        <p className="demo-note">Images illustrate the dishes. Café plating may vary.</p>
 
         <div className="trc-menu-toolbar">
           <label className="trc-menu-search">
@@ -201,12 +191,12 @@ export function MenuPage({ add, cart, change }: Props) {
               })}
             </nav>
             <aside className="trc-combo-promo">
-              <span className="script">Coffee Combos</span>
-              <p>Pair your favourite drink with something delicious.</p>
-              <button type="button" onClick={() => showCategory("Combos & Offers")}>
+              <span className="script">Rouché Combos</span>
+              <p>Explore rice combos and thalis.</p>
+              <button type="button" onClick={() => showCategory("Rouché Combo")}>
                 VIEW COMBOS <ArrowRight size={16} aria-hidden="true"/>
               </button>
-              <Photo src={PHOTOS.cappuccino} alt="" />
+              <Photo src="/images/menu/royal-thali.webp" alt="" />
             </aside>
           </aside>
 
@@ -219,7 +209,7 @@ export function MenuPage({ add, cart, change }: Props) {
               <div className="trc-menu-empty">
                 <Search size={35} aria-hidden="true" />
                 <h3>No dishes found</h3>
-                <p>Try another search, dietary filter or category. More items will be added when the café shares its verified menu.</p>
+                <p>Try another search, dietary filter or category.</p>
                 <button type="button" className="btn btn-outline" onClick={resetFilters}>SHOW ALL MENU ITEMS</button>
               </div>
             ) : (
