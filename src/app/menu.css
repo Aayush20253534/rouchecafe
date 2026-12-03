@@ -4,7 +4,7 @@
  * This leaves the existing cart and checkout design untouched.
  */
 .trc-menu-page { background: var(--cream); overflow: clip; }
-.trc-menu-page .hero { min-height: 360px; background: var(--cream); isolation: isolate; }
+.trc-menu-page .hero { min-height: 430px; background: var(--cream); isolation: isolate; }
 .trc-menu-hero-wrap { position: relative; isolation: isolate; }
 .trc-menu-page .hero-copy { z-index: 2; width: 53%; padding: 50px 3vw 38px max(6vw, calc((100vw - 1310px) / 2)); }
 .trc-menu-page .hero .script { font-family: var(--font-body); font-size: 13px; font-weight: 700; letter-spacing: .25em; color: #905414; text-transform: uppercase; }
@@ -13,7 +13,7 @@
 .trc-menu-page .hero-rule { display: none; }
 .trc-menu-page .hero-image { inset: 0 0 0 41%; }
 .trc-menu-page .hero-image::after { background: linear-gradient(90deg, var(--cream) 0, rgba(255,248,239,.96) 6%, rgba(255,248,239,.5) 30%, transparent 65%); }
-.trc-menu-page .hero-image img { object-position: 50% 48%; }
+.trc-menu-page .hero-image img { object-fit: contain; object-position: 65% center; }
 .trc-menu-page .flourish::before { display: none; }
 .trc-menu-page .hero-actions { gap: 17px; margin-top: 10px; }
 .trc-menu-page .hero-actions .btn { min-height: 46px; min-width: 170px; font-size: 12px; }
@@ -144,7 +144,7 @@
 }
 /* Tablet: category rail and full-width products; cart becomes bottom dock */
 @media(max-width:1060px) {
- .trc-menu-page .hero { min-height: 350px; }
+ .trc-menu-page .hero { min-height: 410px; }
  .trc-menu-page .hero-copy { width: 62%; padding: 55px 4vw 32px; }
  .trc-menu-page .hero-image { inset: 0 0 0 36%; }
  .trc-menu-layout { grid-template-columns: 210px minmax(0,1fr); gap: 16px; }
@@ -170,13 +170,14 @@
 }
 /* Mobile: menu categories become horizontal scrolling pills */
 @media(max-width:680px) {
- .trc-menu-page .hero { display: block; min-height: 0; padding: 0 0 225px; }
+ .trc-menu-page .hero { display: block; min-height: 0; padding: 0 0 300px; }
  .trc-menu-page .hero-copy { width: 100%; padding: 37px 22px 25px; }
  .trc-menu-page .hero h1 { font-size: clamp(48px,10vw,67px); max-width: 540px; margin: 10px 0; }
  .trc-menu-page .hero .script { font-size: 12px; }
  .trc-menu-page .hero-copy>p { font-size: 15px; line-height: 1.45; margin: 0 0 17px; }
- .trc-menu-page .hero-image { inset: auto 0 0; height: 245px; }
- .trc-menu-page .hero-image::after { background: linear-gradient(180deg,var(--cream) 0,rgba(255,248,239,.46) 12%,transparent 52%); }
+ .trc-menu-page .hero-image { inset: auto 0 0; height: 300px; }
+ .trc-menu-page .hero-image img { object-position: center; }
+ .trc-menu-page .hero-image::after { background: linear-gradient(180deg,var(--cream) 0,rgba(255,248,239,.46) 12%,transparent 12%); }
  .trc-menu-page .hero-actions .btn { min-width: 0; min-height: 42px; padding: 10px 13px; flex: 1; }
  .trc-menu-browse { padding-top: 28px; }
  .trc-menu-browse .section-title h2 { font-size: clamp(35px,8.5vw,45px); }
