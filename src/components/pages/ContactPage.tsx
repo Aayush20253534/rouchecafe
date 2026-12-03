@@ -67,8 +67,7 @@ export function ContactPage() {
 
       <section className="page-width trc-contact-main" aria-labelledby="trc-contact-form-title">
         <div className="trc-contact-image">
-          <Photo src={PHOTOS.team} alt="The Rouché Café team at the counter"/>
-          <span>More photos will be added after the café shares its official collection.</span>
+          <Photo src="/images/cafe/contact-trc-sign.webp" alt="Illuminated TRC coffee-cup sign on the café’s wooden wall"/>
         </div>
 
         <div className="trc-contact-form-card">
