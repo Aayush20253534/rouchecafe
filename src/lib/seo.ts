@@ -7,10 +7,12 @@ import type { PageKey } from "@/lib/routes";
 export const PUBLIC_ROUTES = ["/", "/about", "/menu", "/reservation", "/gallery", "/blog", "/contact"] as const;
 export const PRIVATE_ROUTES = ["/cart", "/checkout"] as const;
 
+const LIVE_ORIGIN = "https://www.rouchecafe.com";
+
 const DESCRIPTIONS: Record<PageKey, string> = {
   home: "Visit The Rouché Café, an open-air café at Prayag Chaupati in Prayagraj. Browse the menu, get directions or request a table on WhatsApp.",
   about: "Learn about The Rouché Café in Prayagraj, a welcoming place for coffee, food and spending time together.",
-  menu: "Explore coffee, mocktails, Indian mains, pizzas, thalis and desserts with prices at The Rouché Café in Prayagraj.",
+  menu: "Browse the sample food and drinks at The Rouché Café in Prayagraj. Contact the café for the current menu, prices and availability.",
   reservation: "Request a table at The Rouché Café in Prayagraj through WhatsApp. Preferred dates and times require confirmation by café staff.",
   gallery: "Explore the open-air seating, meet the team behind the counter, and see the drinks at The Rouché Café in Prayagraj.",
   blog: "The Rouché Café journal will feature confirmed café news, coffee stories and events in Prayagraj.",
@@ -22,16 +24,21 @@ const DESCRIPTIONS: Record<PageKey, string> = {
 export function descriptionFor(route: PageKey): string { return DESCRIPTIONS[route]; }
 
 /** Do not emit canonical URLs or sitemap entries pointing to localhost or example.com. */
-export function productionBaseUrl(raw = process.env.NEXT_PUBLIC_SITE_URL): URL | null {
-  if (!raw) return null;
+export function productionBaseUrl(
+  raw = process.env.NEXT_PUBLIC_SITE_URL,
+  deployment = process.env.VERCEL_ENV,
+): URL | null {
+  if (deployment === "preview" || deployment === "development") return null;
+  const origin = raw?.trim() || (deployment === "production" ? LIVE_ORIGIN : "");
+  if (!origin) return null;
   try {
-    const result = new URL(raw);
+    const result = new URL(origin);
     const host = result.hostname.toLowerCase();
     if (result.protocol !== "https:" || result.username || result.password ||
         result.search || result.hash || result.pathname !== "/" ||
         host === "localhost" || host === "example.com" || host.endsWith(".example.com") ||
-        host === "127.0.0.1" || host === "0.0.0.0") return null;
-    return new URL(result.origin);
+        host === "127.0.0.1" || host === "0.0.0.0" || host.endsWith(".vercel.app")) return null;
+    return new URL(host === "rouchecafe.com" ? LIVE_ORIGIN : result.origin);
   } catch { return null; }
 }
 
@@ -41,6 +48,7 @@ export function productionBaseUrl(raw = process.env.NEXT_PUBLIC_SITE_URL): URL |
  */
 export function shouldIndex(route: PageKey, configuredUrl: URL | null = productionBaseUrl()): boolean {
   if (!configuredUrl || route === "cart" || route === "checkout") return false;
+  if (route === "menu" && CAFE.demoMenu) return false;
   if (route === "gallery" && !GALLERY_ITEMS.some((item) => !item.placeholder)) return false;
   if (route === "blog" && BLOG_POSTS.length === 0) return false;
   return true;
@@ -64,7 +72,7 @@ export function cafeStructuredData(base: URL | null = productionBaseUrl()): Reco
       url: base.toString(),
       logo: new URL("/rouche-logo.webp", base).toString(),
       image: new URL("/images/cafe/exterior.webp", base).toString(),
-      hasMenu: new URL("/menu", base).toString(),
+      ...(!CAFE.demoMenu ? { hasMenu: new URL("/menu", base).toString() } : {}),
     } : {}),
     telephone: "+" + CAFE.whatsapp,
     hasMap: CAFE.mapUrl,

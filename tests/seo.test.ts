@@ -11,9 +11,12 @@ test("production base URL rejects localhost and placeholders", () => {
   assert.equal(productionBaseUrl("http://localhost:3000"), null);
   assert.equal(productionBaseUrl("https://example.com"), null);
   assert.equal(productionBaseUrl("https://rouche.example.com"), null);
-  assert.equal(productionBaseUrl("https://rouchecafe.vercel.app/path"), null);
+  assert.equal(productionBaseUrl("https://www.rouchecafe.com/path"), null);
   assert.equal(productionBaseUrl("https://user:password@rouchecafe.com"), null);
-  assert.equal(productionBaseUrl("https://rouchecafe.vercel.app")?.origin, "https://rouchecafe.vercel.app");
+  assert.equal(productionBaseUrl("https://rouchecafe.vercel.app"), null);
+  assert.equal(productionBaseUrl("https://www.rouchecafe.com", "preview"), null);
+  assert.equal(productionBaseUrl("", "production")?.origin, "https://www.rouchecafe.com");
+  assert.equal(productionBaseUrl("https://rouchecafe.com")?.origin, "https://www.rouchecafe.com");
 });
 
 test("only approved public routes are indexable", () => {
@@ -25,16 +28,16 @@ test("only approved public routes are indexable", () => {
   assert.equal(shouldIndex("contact", base), true);
   assert.equal(shouldIndex("cart", base), false);
   assert.equal(shouldIndex("checkout", base), false);
-  assert.equal(shouldIndex("menu", base), true);
+  assert.equal(shouldIndex("menu", base), false);
   assert.equal(shouldIndex("gallery", base), true);
   assert.equal(shouldIndex("blog", base), false);
   assert.equal(shouldIndex("home", null), false);
 });
 
 test("canonical URLs respect the production host", () => {
-  const base = productionBaseUrl("https://rouchecafe.vercel.app");
-  assert.equal(canonicalFor("home", base), "https://rouchecafe.vercel.app/");
-  assert.equal(canonicalFor("contact", base), "https://rouchecafe.vercel.app/contact");
+  const base = productionBaseUrl("https://www.rouchecafe.com");
+  assert.equal(canonicalFor("home", base), "https://www.rouchecafe.com/");
+  assert.equal(canonicalFor("contact", base), "https://www.rouchecafe.com/contact");
   assert.equal(canonicalFor("cart", base), undefined);
   assert.equal(canonicalFor("home", null), undefined);
 });
@@ -49,16 +52,16 @@ test("public routes have titles and meaningful descriptions", () => {
 });
 
 test("structured data publishes the supplied location without inventing ratings, fees or hours", () => {
-  const schema = cafeStructuredData(productionBaseUrl("https://rouchecafe.vercel.app"));
+  const schema = cafeStructuredData(productionBaseUrl("https://www.rouchecafe.com"));
   assert.equal(schema["@type"], "CafeOrCoffeeShop");
   assert.equal(schema["telephone"], "+" + CAFE.whatsapp);
   assert.equal(schema["hasMap"], CAFE.mapUrl);
-  assert.equal(schema["url"], "https://rouchecafe.vercel.app/");
+  assert.equal(schema["url"], "https://www.rouchecafe.com/");
   assert.equal(schema["aggregateRating"], undefined);
   assert.equal(schema["openingHours"], undefined);
   assert.equal(schema["priceRange"], undefined);
   assert.equal((schema["address"] as Record<string, unknown>)["streetAddress"], CAFE.addressLine);
   assert.equal((schema["address"] as Record<string, unknown>)["postalCode"], undefined);
-  assert.equal(schema["hasMenu"], "https://rouchecafe.vercel.app/menu");
+  assert.equal(schema["hasMenu"], undefined);
   assert.ok(!safeJsonLd({ x: "</script><script>alert(1)</script>" }).includes("</script>"));
 });

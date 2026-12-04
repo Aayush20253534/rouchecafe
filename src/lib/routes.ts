@@ -4,12 +4,12 @@
  */
 export const PAGE_TITLES = {
   home: "Good Coffee, Brighter Days",
-  about: "About Us",
+  about: "About Our Open-Air Café in Prayagraj",
   menu: "Explore Our Menu",
-  reservation: "Reserve a Table",
-  gallery: "Gallery",
+  reservation: "Request a Table in Prayagraj",
+  gallery: "Café and Outdoor Seating Photos",
   blog: "Journal",
-  contact: "Contact Us",
+  contact: "Contact & Directions in Prayagraj",
   cart: "Your Cart",
   checkout: "Checkout",
 } as const;
