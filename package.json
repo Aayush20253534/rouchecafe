@@ -14,7 +14,8 @@
     "smoke": "node scripts/smoke-test.mjs",
     "images:seo": "node scripts/generate-seo-images.mjs",
     "prebuild": "npm run images:seo",
-    "predev": "npm run images:seo"
+    "predev": "npm run images:seo",
+    "smoke:production": "node scripts/verify-production.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
