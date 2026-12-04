@@ -85,3 +85,7 @@ Prayagraj-targeted page metadata, verified-business JSON-LD, crawl guards and si
 ## Phase 9: Vercel deployment
 
 The site is deployed at **https://rouchecafe.vercel.app/**, linked to GitHub `ayush-jha-NIT/rouchecafe` (`main`) through the Vercel project `rouchecafe`. Node.js 22 and Next.js are configured. `NEXT_PUBLIC_SITE_URL` is set to the verified production origin in Vercel production settings, not committed as a secret. Production access is public and preview deployments remain under Vercel Authentication. Website content remains demo-restricted until actual menu/prices, photos, operating hours and fulfilment rules are confirmed. See [Production deployment guide](docs/PHASE9_DEPLOYMENT.md).
+
+## SEO operations
+
+See [SEO operations handbook](docs/seo/SEO_OPERATIONS.md) for canonical domain, sitemap, approved routes, owner approval gates, publishing, analytics and verification. The individual phase reports remain in `docs/seo/`. Run `node scripts/verify-production.mjs --live` after a production deployment is ready. Do not assume deployment success or search indexing from a Git merge.
