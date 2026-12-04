@@ -108,6 +108,7 @@ export function HomePage() {
         <div>
           <span className="overline">PLAN YOUR VISIT</span>
           <h2 id="trc-visit-title">Visiting The Rouché Café</h2>
+          <nav className="seo-discovery-links" aria-label="Explore the café"><Link href="/open-air-cafe-prayagraj">Open-air café experience</Link><Link href="/coffee-shop-prayagraj">Coffee in Prayagraj</Link><Link href="/faq">Visitor questions</Link></nav>
           <a className="trc-visit-directions" href={CAFE.mapUrl} target="_blank" rel="noopener noreferrer">
             Get directions <ArrowRight size={17} aria-hidden="true"/>
           </a>
