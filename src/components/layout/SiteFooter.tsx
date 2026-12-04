@@ -50,6 +50,9 @@ export function SiteFooter() {
             {MAIN_NAVIGATION.filter(({ href }) => href !== "/blog" || BLOG_POSTS.length > 0).map(({ href, label }) => (
               <Link key={href} href={href}>{label}</Link>
             ))}
+            <Link href="/open-air-cafe-prayagraj">Open-air experience</Link>
+            <Link href="/coffee-shop-prayagraj">Coffee experience</Link>
+            <Link href="/faq">Visitor FAQ</Link>
           </nav>
         </div>
         <div>
