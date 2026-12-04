@@ -15,7 +15,7 @@ export function HomePage() {
         <Hero
           eyebrow="Good Coffee, Brighter Days"
           title="THE ROUCHÉ CAFÉ"
-          description="Coffee, food and open-air seating at Prayag Chaupati, Prayagraj."
+          description="Enjoy coffee, food and open-air seating at The Rouché Café on Sarojini Naidu Marg, Prayagraj."
           image="/images/rouche-cafe-hero.png"
           center
         >
@@ -25,10 +25,10 @@ export function HomePage() {
       </div>
 
       <FeatureStrip features={[
-        { icon: <Bean />, title: "ARTISAN COFFEE", desc: "Freshly brewed, rich in flavour" },
+        { icon: <Bean />, title: "ARTISAN COFFEE", desc: "Take a moment for coffee" },
         { icon: <UtensilsCrossed />, title: "DELICIOUS FOOD", desc: "Curated bites for every craving" },
         { icon: <Leaf />, title: "COZY AMBIENCE", desc: "Open-air seating and warm evening lighting" },
-        { icon: <Heart />, title: "MADE WITH LOVE", desc: "Quality ingredients and heartfelt service" },
+        { icon: <Heart />, title: "MADE WITH LOVE", desc: "A place to slow down and connect" },
       ]}/>
 
       <section className="section page-width trc-signature" aria-label="Signature menu preview">
@@ -60,7 +60,7 @@ export function HomePage() {
               <span className="script">Chef&apos;s Special</span>
               <small>Illustrative image</small>
               <h3>MADE FOR EVERY CRAVING</h3>
-              <p>Discover freshly prepared favourites and the taste of thoughtful ingredients.</p>
+              <p>Explore the menu preview for ideas, and ask our team about current dishes and prices.</p>
               <Link className="trc-chef-link" href="/menu">
                 DISCOVER MORE <ArrowRight size={17} aria-hidden="true"/>
               </Link>
@@ -82,9 +82,9 @@ export function HomePage() {
         </div>
         <CoffeeBeanRule/>
         <div className="trc-gallery-strip">
-          {[PHOTOS.hero, PHOTOS.coffee, PHOTOS.team, PHOTOS.shake].map((src, index) => (
+          {[{src: PHOTOS.hero, alt: "Illuminated café exterior and seating"}, {src: PHOTOS.coffee, alt: "Heart-shaped latte art in a white cup"}, {src: PHOTOS.team, alt: "Café team at the service counter"}, {src: PHOTOS.shake, alt: "Shake poured into a chocolate-lined glass"}].map(({src, alt}, index) => (
             <Link href="/gallery" key={src + index} aria-label={"View café gallery photograph " + (index + 1)}>
-              <Photo src={src} alt={"Café gallery preview " + (index + 1)} />
+              <Photo src={src} alt={alt} />
             </Link>
           ))}
         </div>
@@ -98,7 +98,7 @@ export function HomePage() {
           <div className="trc-home-booking-copy">
             <span className="trc-gold-eyebrow">RESERVE YOUR TABLE</span>
             <h2 id="trc-home-booking-title">Book a Seat for You</h2>
-            <p>Whether it&apos;s a coffee date, a casual meet-up, or a special celebration, we&apos;d love to host you.</p>
+            <p>Planning a coffee date or meeting friends? Send your preferred time and group size. Ask us about any special arrangements before visiting.</p>
           </div>
           <QuickTableRequest/>
         </div>
