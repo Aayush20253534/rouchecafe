@@ -14,13 +14,15 @@ test("production base URL rejects localhost and placeholders", () => {
   assert.equal(productionBaseUrl("https://www.rouchecafe.com/path"), null);
   assert.equal(productionBaseUrl("https://user:password@rouchecafe.com"), null);
   assert.equal(productionBaseUrl("https://rouchecafe.vercel.app"), null);
+  assert.equal(productionBaseUrl("https://other-domain.org"), null);
+  assert.equal(productionBaseUrl("https://www.rouchecafe.com:8443"), null);
   assert.equal(productionBaseUrl("https://www.rouchecafe.com", "preview"), null);
   assert.equal(productionBaseUrl("", "production")?.origin, "https://www.rouchecafe.com");
   assert.equal(productionBaseUrl("https://rouchecafe.com")?.origin, "https://www.rouchecafe.com");
 });
 
 test("only approved public routes are indexable", () => {
-  const base = productionBaseUrl("https://therouchecafe.example.org");
+  const base = productionBaseUrl("https://www.rouchecafe.com");
   assert.ok(base);
   assert.equal(shouldIndex("home", base), true);
   assert.equal(shouldIndex("about", base), true);

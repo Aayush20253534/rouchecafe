@@ -38,7 +38,8 @@ export function productionBaseUrl(
         result.search || result.hash || result.pathname !== "/" ||
         host === "localhost" || host === "example.com" || host.endsWith(".example.com") ||
         host === "127.0.0.1" || host === "0.0.0.0" || host.endsWith(".vercel.app")) return null;
-    return new URL(host === "rouchecafe.com" ? LIVE_ORIGIN : result.origin);
+    if (!["rouchecafe.com", "www.rouchecafe.com"].includes(host) || result.port) return null;
+    return new URL(LIVE_ORIGIN);
   } catch { return null; }
 }
 
