@@ -3,13 +3,13 @@
  * as additional café pages are implemented.
  */
 export const PAGE_TITLES = {
-  home: "Good Coffee, Brighter Days",
+  home: "Café in Prayagraj — Coffee & Food",
   about: "About Our Open-Air Café in Prayagraj",
   menu: "Explore Our Menu",
   reservation: "Request a Table in Prayagraj",
-  gallery: "Café and Outdoor Seating Photos",
+  gallery: "Open-Air Café Photos in Prayagraj",
   blog: "Journal",
-  contact: "Contact & Directions in Prayagraj",
+  contact: "Contact & Directions — Prayag Chaupati",
   cart: "Your Cart",
   checkout: "Checkout",
 } as const;
