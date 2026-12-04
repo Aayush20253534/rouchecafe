@@ -13,14 +13,14 @@ const crops = [
 ];
 const cards = [
   ["home", "exterior.webp", "Coffee & food", "in Prayagraj"],
-  ["about", "about-team.webp", "The café", "behind the story"],
-  ["reservation", "promise-midnight.webp", "Plan your", "café visit"],
+  ["about", "team.webp", "The café", "behind the story"],
+  ["reservation", "exterior.webp", "Plan your", "café visit"],
   ["gallery", "exterior.webp", "A glimpse of", "the café"],
   ["contact", "contact-entrance.webp", "Find us at", "Prayag Chaupati"],
   ["open-air", "exterior.webp", "Open-air café", "in Prayagraj"],
   ["coffee", "latte.webp", "Coffee in", "Prayagraj"],
   ["faq", "team.webp", "Your visit,", "questions answered"],
-  ["menu", "menu-heart-latte.webp", "Explore", "the menu"],
+  ["menu", "latte.webp", "Explore", "the menu"],
   ["blog", "latte.webp", "The café", "journal"],
 ];
 const xml = s => s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
