@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MapPin, MessageCircle, Phone, Instagram, Facebook, Youtube, Linkedin } from "lucide-react";
+import { ArrowUpRight, Clock3, MapPin, MessageCircle, Phone, Instagram, Facebook, Youtube, Linkedin } from "lucide-react";
 import { VERIFIED_SOCIAL_PROFILES } from "@/lib/social";
 import { CAFE, waLink } from "@/lib/site";
 import { BLOG_POSTS } from "@/data/blog";
@@ -45,7 +45,7 @@ export function SiteFooter() {
           </div>
         </div>
         <div>
-          <h3>QUICK LINKS</h3>
+          <h3><ArrowUpRight size={16} aria-hidden="true"/> QUICK LINKS</h3>
           <nav aria-label="Footer navigation">
             {MAIN_NAVIGATION.filter(({ href }) => href !== "/blog" || BLOG_POSTS.length > 0).map(({ href, label }) => (
               <Link key={href} href={href}>{label}</Link>
@@ -53,7 +53,7 @@ export function SiteFooter() {
           </nav>
         </div>
         <div>
-          <h3>VISITING HOURS</h3>
+          <h3><Clock3 size={16} aria-hidden="true"/> VISITING HOURS</h3>
           <p>Please check with the café for today’s opening hours.</p>
           <OpenWhatsApp
             message="Hello The Rouché Café, could you confirm your opening hours?"
@@ -63,7 +63,7 @@ export function SiteFooter() {
           </OpenWhatsApp>
         </div>
         <div>
-          <h3>CONTACT US</h3>
+          <h3><MapPin size={16} aria-hidden="true"/> CONTACT US</h3>
           <p><MapPin size={17} aria-hidden="true" /> <a href={CAFE.mapUrl} target="_blank" rel="noopener noreferrer">{CAFE.addressLine}, {CAFE.location}</a></p>
           <p>
             <Phone size={17} aria-hidden="true" />
