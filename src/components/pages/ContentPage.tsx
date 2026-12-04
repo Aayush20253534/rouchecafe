@@ -5,16 +5,7 @@ import { CAFE, money, waLink } from "@/lib/site";
 import { ButtonLink, Photo } from "@/components/ui/CafePrimitives";
 import { SEO_IMAGES } from "@/lib/seo-images";
 import type { ContentRoute } from "@/lib/content-routes";
-
-const FAQs = [
-  { id: "location", group: "visit", question: "Where is The Rouché Café located?", answer: <>Visit {CAFE.addressLine}, {CAFE.location}. <a href={CAFE.mapUrl} target="_blank" rel="noopener noreferrer">Open the café's map pin</a> for directions.</> },
-  { id: "outdoor", group: "visit", question: "Is Rouché Café an open-air café?", answer: <>Yes. The café has open-air seating and greenery. <Link href="/open-air-cafe-prayagraj">Explore the outdoor experience</Link> and see the <Link href="/gallery">gallery</Link> before visiting.</> },
-  { id: "hours", group: "visit", question: "What are the opening hours?", answer: <>Please call <a href={"tel:+" + CAFE.whatsapp}>{CAFE.displayPhone}</a> to confirm the hours for your chosen day.</> },
-  { id: "reservation", group: "booking", question: "How do I reserve a table?", answer: <>Use the <Link href="/reservation">reservation form</Link> to send your preferred date, time and party size via WhatsApp. The café must confirm your request before a booking is final.</> },
-  { id: "group", group: "booking", question: "Can I visit with friends, family or for a coffee date?", answer: <>You can enquire about seating for your group through the <Link href="/reservation">reservation page</Link>. Please check with the café about group size and any special arrangements before visiting.</> },
-  { id: "menu", group: "food", question: "Where can I find the menu and prices?", answer: <>Browse the <Link href="/menu">menu</Link>. {CAFE.demoMenu ? "It is a preview; contact the café for the current dishes, prices and availability." : "Contact the café to confirm current availability."}</> },
-  { id: "facilities", group: "food", question: "Is parking, takeaway or a celebration package available?", answer: <>These details need confirmation for your visit. <Link href="/contact">Contact the café</Link> to ask about parking, accessibility, takeaway or celebration requirements.</> },
-] as const;
+import { VISITOR_FAQS } from "@/lib/visitor-faqs";
 
 const FAQ_GROUPS = [
   { id: "visit", title: "Finding us & visiting", icon: MapPin },
@@ -100,7 +91,7 @@ function FAQPage({route}: {route: Experience}) {
     <header className="seo-faq-hero"><div><span className="seo-kicker">Before you visit</span><h1>Frequently Asked Questions</h1><p>{route.description}</p><div className="seo-content-actions"><ButtonLink href="/contact">CONTACT THE CAFÉ</ButtonLink><TextLink href="/reservation">Request a table</TextLink></div></div><ImageFrame src={route.image} alt={route.imageAlt} priority/></header>
     <div className="seo-faq-layout">
       <aside className="seo-faq-aside"><nav aria-label="Question categories"><span className="seo-kicker">Explore answers</span>{FAQ_GROUPS.map(({id,title,icon:Icon})=><a key={id} href={"#faq-"+id}><Icon size={18} aria-hidden="true"/>{title}<ArrowRight size={15} aria-hidden="true"/></a>)}</nav><div className="seo-help-card"><MessageCircle size={28} aria-hidden="true"/><h2>Still have a question?</h2><p>Talk directly with our team to confirm details for your visit.</p><a className="btn btn-green" href={waLink("Hello The Rouché Café, I have a question about my visit.")} target="_blank" rel="noopener noreferrer">CHAT ON WHATSAPP</a><a className="seo-help-phone" href={"tel:+"+CAFE.whatsapp}><Phone size={16} aria-hidden="true"/>{CAFE.displayPhone}</a></div></aside>
-      <div className="seo-faq-groups">{FAQ_GROUPS.map(({id,title,icon:Icon})=><section key={id} id={"faq-"+id} className="seo-faq-group" aria-labelledby={"faq-title-"+id}><h2 id={"faq-title-"+id}><Icon size={24} aria-hidden="true"/>{title}</h2>{FAQs.filter(f=>f.group===id).map(({id:questionId,question,answer})=><div key={questionId} className="seo-question"><h3>{question}</h3><p>{answer}</p></div>)}</section>)}</div>
+      <div className="seo-faq-groups">{FAQ_GROUPS.map(({id,title,icon:Icon})=><section key={id} id={"faq-"+id} className="seo-faq-group" aria-labelledby={"faq-title-"+id}><h2 id={"faq-title-"+id}><Icon size={24} aria-hidden="true"/>{title}</h2>{VISITOR_FAQS.filter(f=>f.group===id).map(({id:questionId,question,answer,link})=><div key={questionId} className="seo-question"><h3>{question}</h3><p>{answer}{link && <> <Link href={link.href}>{link.label}</Link>.</>}</p></div>)}</section>)}</div>
     </div>
   </>;
 }
