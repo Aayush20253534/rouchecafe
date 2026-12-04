@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { CafeAnalytics } from "@/components/CafeAnalytics";
 import { CAFE } from "@/lib/site";
 import { cafeStructuredData, productionBaseUrl, safeJsonLd } from "@/lib/seo";
 import "./tailwind.css";
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           dangerouslySetInnerHTML={{ __html: schema }}
         />
         {children}
+        {siteUrl && process.env.NEXT_PUBLIC_ENABLE_ANALYTICS === "true" && <CafeAnalytics />}
       </body>
     </html>
   );
