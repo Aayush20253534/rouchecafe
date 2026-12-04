@@ -112,3 +112,9 @@
 }
 @media(max-width:360px){.seo-drink-grid{grid-template-columns:minmax(0,1fr)}.seo-content-page{width:calc(100% - 24px)}}
 @media(prefers-reduced-motion:reduce){.seo-text-link svg,.seo-visit-contact svg,.seo-content-page .btn{transition:none!important;transform:none!important}}
+
+.seo-related-links { margin: 2.5rem auto; padding: 1.5rem 0; border-top: 1px solid rgba(7,62,43,.18); }
+.seo-related-links h2 { color: #073e2b; font-size: 1.35rem; margin: 0 0 .8rem; }
+.seo-related-links > div { display: flex; gap: .65rem 1.2rem; flex-wrap: wrap; }
+.seo-related-links a { color: #073e2b; text-decoration: underline; text-underline-offset: .25em; padding: .4rem 0; }
+.seo-related-links a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
