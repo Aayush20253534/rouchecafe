@@ -4,11 +4,16 @@ import { notFound } from "next/navigation";
 import CafeSite from "@/components/CafeSite";
 import { shareImageFor } from "@/lib/seo-images";
 import { PAGE_TITLES } from "@/lib/routes";
-import { resolveSiteRoute } from "@/lib/content-routes";
+import { resolveSiteRoute, contentRoutes } from "@/lib/content-routes";
 import { ContentPage } from "@/components/pages/ContentPage";
 import { canonicalFor, descriptionFor, productionBaseUrl, shouldIndex, safeJsonLd } from "@/lib/seo";
 
 type PageProps = { params: Promise<{ slug?: string[] }> };
+
+// Pre-render known pages, keeping the route resolver responsible for unknown paths.
+export function generateStaticParams() {
+  return [...Object.keys(PAGE_TITLES).map(key => ({ slug: key === "home" ? [] : [key] })), ...contentRoutes().map(route => ({ slug: route.path.split("/").filter(Boolean) }))];
+}
 
 function resolveRoute(slug: string[]) {
   const route = resolveSiteRoute(slug);
