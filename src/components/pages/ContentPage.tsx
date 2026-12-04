@@ -86,6 +86,24 @@ function CoffeePage({route}: {route: Experience}) {
   </>;
 }
 
+function PlanningPage({route}: {route: Experience}) {
+  const gathering = route.key === "gatherings";
+  const cards = gathering ? [
+    { title: "A coffee date for two", text: "Choose a time when you can relax rather than rush. Browse the real café photographs, decide whether you prefer open-air seating, then request a table for two. Ask whether a particular table can be reserved; a preference is not a guarantee.", href: "/gallery", label: "See the atmosphere" },
+    { title: "Friends and family catch-ups", text: "Share your expected group size before travelling. Ask whether tables can be arranged together and whether any accessibility, child seating or dietary needs can be accommodated. Confirm the current menu and prices directly.", href: "/reservation", label: "Send a group table request" },
+    { title: "Birthday and special occasions", text: "Start with an enquiry that includes the date and guest count. Ask about cake arrangements, decorations, advance payments, time limits and cancellation terms before committing. No celebration package or private event capacity is advertised here.", href: "/contact", label: "Discuss your occasion" },
+  ] : [
+    { title: "Find the correct entrance", text: "The café is at Prayag Chaupati on Sarojini Naidu Marg in Prayagraj, Uttar Pradesh, India. Use the official map link and the entrance photograph rather than relying on an estimated distance or another similarly named venue.", href: "/contact", label: "Open contact and directions" },
+    { title: "Plan a comfortable coffee stop", text: "Prayagraj is also known as Allahabad. If you are visiting the city, allow time for your own onward journey. The café has an open-air setting; ask about seating in current weather and confirm opening hours before setting out.", href: "/open-air-cafe-prayagraj", label: "Explore outdoor seating" },
+    { title: "Check food, drinks and table availability", text: "For a short break, ask about the drinks and dishes available that day. For a group or preferred time, use the WhatsApp table-request form. A staff reply is required for confirmation; the online menu is a preview until approved.", href: "/reservation", label: "Plan a table request" },
+  ];
+  return <>
+    <header className="seo-content-hero"><div><span className="seo-kicker">{gathering ? "Gather together · Prayagraj" : "Visitor guide · Prayagraj (Allahabad)"}</span><h1>{route.title}</h1><p>{route.description}</p><div className="seo-content-actions"><ButtonLink href={gathering ? "/reservation" : "/contact"}>{gathering ? "REQUEST A TABLE" : "GET DIRECTIONS"}</ButtonLink><TextLink href="/faq">Visitor questions</TextLink></div></div><ImageFrame src={route.image} alt={route.imageAlt} priority caption="The Rouché Café · Prayag Chaupati"/></header>
+    <section className="seo-occasion-section"><div className="seo-section-intro"><span className="seo-kicker">Before you go</span><h2>{gathering ? "Make the occasion your own" : "Three steps to plan your visit"}</h2><p>{gathering ? "Practical planning tips for different group sizes and occasions, with arrangements confirmed directly by the café." : "Use these first-party visitor resources to prepare for a relaxed stop in the city."}</p></div><div className="seo-occasion-grid">{cards.map(card=><article key={card.title} className="seo-occasion-card"><Coffee size={26} aria-hidden="true"/><h3>{card.title}</h3><p>{card.text}</p><TextLink href={card.href}>{card.label}</TextLink></article>)}</div></section>
+    <section className="seo-editorial-split"><ImageFrame src={gathering ? SEO_IMAGES.refreshments.src : SEO_IMAGES.team.src} alt={gathering ? SEO_IMAGES.refreshments.alt : SEO_IMAGES.team.alt}/><div className="seo-editorial-copy"><span className="seo-kicker">A little preparation</span><h2>{gathering ? "What to include in a table request" : "Information for visitors from outside Prayagraj"}</h2><p>{gathering ? "Provide your preferred date, time and guest count. Include only the special requirements the team needs to know, such as seating preferences. Review the draft before opening WhatsApp, send it yourself and wait for confirmation before making fixed plans." : "Our address is in Prayagraj, Uttar Pradesh, India. The reservation form uses Indian Standard Time (IST). Use the contact page for the official map and phone number; ask about accepted payments, dietary requirements and opening hours directly rather than assuming facilities."}</p><TextLink href="/faq">Read practical answers</TextLink></div></section>
+  </>;
+}
+
 function FAQPage({route}: {route: Experience}) {
   return <>
     <header className="seo-faq-hero"><div><span className="seo-kicker">Before you visit</span><h1>Frequently Asked Questions</h1><p>{route.description}</p><div className="seo-content-actions"><ButtonLink href="/contact">CONTACT THE CAFÉ</ButtonLink><TextLink href="/reservation">Request a table</TextLink></div></div><ImageFrame src={route.image} alt={route.imageAlt} priority/></header>
@@ -109,7 +127,7 @@ export function ContentPage({route}: {route: ContentRoute}) {
   const heading = variant === "faq" ? "Frequently Asked Questions" : route.title;
   return <article className={"section page-width seo-content-page seo-page-"+variant}>
     <nav aria-label="Breadcrumb" className="seo-breadcrumb"><Link href="/">Home</Link><span aria-hidden="true"> / </span>{route.kind==="article" && <><Link href="/blog">Journal</Link><span aria-hidden="true"> / </span></>}{route.kind==="menu-category" && <><Link href="/menu">Menu</Link><span aria-hidden="true"> / </span></>}<span aria-current="page">{heading}</span></nav>
-    {route.kind==="experience" ? route.key==="open-air" ? <OutdoorPage route={route}/> : route.key==="coffee" ? <CoffeePage route={route}/> : <FAQPage route={route}/> : route.kind==="article" ? <EditorialPage route={route}/> : <CategoryPage route={route}/>}
+    {route.kind==="experience" ? route.key==="open-air" ? <OutdoorPage route={route}/> : route.key==="coffee" ? <CoffeePage route={route}/> : route.key==="faq" ? <FAQPage route={route}/> : <PlanningPage route={route}/> : route.kind==="article" ? <EditorialPage route={route}/> : <CategoryPage route={route}/>}
     <VisitPanel/>
   </article>;
 }

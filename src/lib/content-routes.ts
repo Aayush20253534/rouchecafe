@@ -4,7 +4,7 @@ import { SEO_IMAGES } from "@/lib/seo-images";
 import { isPageKey, type PageKey } from "@/lib/routes";
 
 type PageDetails = { path: string; title: string; description: string; image: string; imageAlt: string };
-export type ExperienceKey = "open-air" | "coffee" | "faq";
+export type ExperienceKey = "open-air" | "coffee" | "faq" | "gatherings" | "visit-guide";
 export type ContentRoute = PageDetails & (
   { kind: "experience"; key: ExperienceKey } |
   { kind: "article"; post: BlogPost } |
@@ -25,6 +25,14 @@ const EXPERIENCES: readonly ContentRoute[] = [
     title: "Frequently Asked Questions — Plan Your Café Visit",
     description: "Find answers about The Rouché Café in Prayagraj, including location, outdoor seating, reservations, current menu and how to confirm opening hours.",
     image: SEO_IMAGES.team.src, imageAlt: SEO_IMAGES.team.alt },
+  { kind: "experience", key: "gatherings", path: "/cafe-gatherings-prayagraj",
+    title: "Coffee Dates & Small Gatherings in Prayagraj",
+    description: "Plan a coffee date, family catch-up or birthday enquiry at The Rouché Café. Explore seating, table requests and what to confirm before your group visits.",
+    image: SEO_IMAGES.outdoor.src, imageAlt: SEO_IMAGES.outdoor.alt },
+  { kind: "experience", key: "visit-guide", path: "/prayag-chaupati-cafe-visit",
+    title: "Plan a Café Visit at Prayag Chaupati, Prayagraj",
+    description: "A practical visitor guide to The Rouché Café in Prayagraj (Allahabad): finding the entrance, planning your coffee stop and confirming current hours and menu.",
+    image: SEO_IMAGES.entrance.src, imageAlt: SEO_IMAGES.entrance.alt },
 ];
 
 const MENU_GROUPS = [

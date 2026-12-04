@@ -81,13 +81,13 @@ test("production sitemap and robots agree on the approved canonical routes", asy
     assert.deepEqual(sitemap().map((entry) => entry.url), [
       origin + "/", origin + "/about", origin + "/reservation",
       origin + "/gallery", origin + "/contact",
-      origin + "/open-air-cafe-prayagraj", origin + "/coffee-shop-prayagraj", origin + "/faq",
+      origin + "/open-air-cafe-prayagraj", origin + "/coffee-shop-prayagraj", origin + "/faq", origin + "/cafe-gatherings-prayagraj", origin + "/prayag-chaupati-cafe-visit",
     ]);
     assert.equal(robots().sitemap, origin + "/sitemap.xml");
     assert.deepEqual(robots().rules, [{ userAgent: "*", allow: "/", disallow: "/api/" }]);
 
     process.env.NEXT_PUBLIC_SITE_URL = origin;
-    assert.equal(sitemap().length, 8);
+    assert.equal(sitemap().length, 10);
     process.env.VERCEL_ENV = "preview";
     assert.deepEqual(sitemap(), []);
     assert.deepEqual(robots().rules, [{ userAgent: "*", disallow: "/" }]);

@@ -13,7 +13,7 @@ export function seoImageDimensions(src: string): { width: number; height: number
 
 const SHARE_SLUGS: Readonly<Record<string, string>> = {
   "/": "home", "/about": "about", "/reservation": "reservation", "/gallery": "gallery", "/contact": "contact",
-  "/open-air-cafe-prayagraj": "open-air", "/coffee-shop-prayagraj": "coffee", "/faq": "faq", "/menu": "menu", "/blog": "blog",
+  "/open-air-cafe-prayagraj": "open-air", "/coffee-shop-prayagraj": "coffee", "/faq": "faq", "/cafe-gatherings-prayagraj": "gatherings", "/prayag-chaupati-cafe-visit": "visit-guide", "/menu": "menu", "/blog": "blog",
 };
 
 export function shareImageFor(path: string) {

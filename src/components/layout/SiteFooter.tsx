@@ -53,6 +53,8 @@ export function SiteFooter() {
             <Link href="/open-air-cafe-prayagraj">Open-air experience</Link>
             <Link href="/coffee-shop-prayagraj">Coffee experience</Link>
             <Link href="/faq">Visitor FAQ</Link>
+            <Link href="/cafe-gatherings-prayagraj">Dates & gatherings</Link>
+            <Link href="/prayag-chaupati-cafe-visit">Plan your visit</Link>
           </nav>
         </div>
         <div>

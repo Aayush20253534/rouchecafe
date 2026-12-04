@@ -37,7 +37,7 @@ async function check(path, status, fragments = []) {
 
 try {
   await ready();
-  const routes = ["/", "/about", "/menu", "/reservation", "/gallery", "/blog", "/contact", "/cart", "/checkout", "/open-air-cafe-prayagraj", "/coffee-shop-prayagraj", "/faq"];
+  const routes = ["/", "/about", "/menu", "/reservation", "/gallery", "/blog", "/contact", "/cart", "/checkout", "/open-air-cafe-prayagraj", "/coffee-shop-prayagraj", "/faq", "/cafe-gatherings-prayagraj", "/prayag-chaupati-cafe-visit"];
   for (const path of routes) {
     await check(path, 200, ['<h1', "Rouché"]);
   }

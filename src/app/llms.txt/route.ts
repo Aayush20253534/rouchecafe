@@ -19,6 +19,8 @@ export function GET() {
   "- [About the café](" + url("/about") + ")",
   "- [Open-air experience](" + url("/open-air-cafe-prayagraj") + ")",
   "- [Coffee experience](" + url("/coffee-shop-prayagraj") + ")",
+  "- [Coffee dates and gatherings](" + url("/cafe-gatherings-prayagraj") + ")",
+  "- [Prayag Chaupati visitor guide](" + url("/prayag-chaupati-cafe-visit") + ")",
   "- [Visitor questions](" + url("/faq") + ")",
   "- [Contact and directions](" + url("/contact") + ")",
   "- [Table requests](" + url("/reservation") + ")",

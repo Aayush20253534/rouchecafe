@@ -8,7 +8,7 @@ const article: BlogPost = { slug: "coffee-guide", title: "Coffee guide", excerpt
 const coffee: MenuItem = { id: "test-coffee", name: "Espresso", description: "Coffee", price: 145, category: "Coffee", image: "/images/cafe/latte.webp", veg: true };
 
 test("canonical content inventory only includes released experiences", () => {
-  assert.deepEqual(contentRoutes().map(route => route.path), ["/open-air-cafe-prayagraj", "/coffee-shop-prayagraj", "/faq"]);
+  assert.deepEqual(contentRoutes().map(route => route.path), ["/open-air-cafe-prayagraj", "/coffee-shop-prayagraj", "/faq", "/cafe-gatherings-prayagraj", "/prayag-chaupati-cafe-visit"]);
   assert.equal(resolveSiteRoute([])?.kind, "legacy");
   for (const key of ["about", "menu", "reservation", "gallery", "blog", "contact", "cart", "checkout"]) assert.equal(resolveSiteRoute([key])?.kind, "legacy");
   assert.equal(resolveSiteRoute(["faq"])?.kind, "experience");

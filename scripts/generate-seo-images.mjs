@@ -20,6 +20,8 @@ const cards = [
   ["open-air", "exterior.webp", "Open-air café", "in Prayagraj"],
   ["coffee", "latte.webp", "Coffee in", "Prayagraj"],
   ["faq", "team.webp", "Your visit,", "questions answered"],
+  ["gatherings", "shake.webp", "Coffee dates &", "gatherings"],
+  ["visit-guide", "contact-entrance.webp", "Plan a visit", "to Prayag Chaupati"],
   ["menu", "latte.webp", "Explore", "the menu"],
   ["blog", "latte.webp", "The café", "journal"],
 ];

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { setTimeout as sleep } from "node:timers/promises";
 const canonical="https://www.rouchecafe.com";
-const paths=["/","/about","/reservation","/gallery","/contact","/open-air-cafe-prayagraj","/coffee-shop-prayagraj","/faq"];
+const paths=["/","/about","/reservation","/gallery","/contact","/open-air-cafe-prayagraj","/coffee-shop-prayagraj","/faq","/cafe-gatherings-prayagraj","/prayag-chaupati-cafe-visit"];
 const external=process.argv.includes("--live");
 const port=Number(process.env.SMOKE_PORT || 43962);
 const origin=external?canonical:"http://127.0.0.1:"+port;
@@ -31,7 +31,7 @@ try{
  await check("robots permits crawling and advertises sitemap",async()=>{
   const response=await request("/robots.txt");assert.equal(response.status,200);const body=await response.text();assert.match(body,/Allow:\s*\//);assert.doesNotMatch(body,/^Disallow:\s*\/\s*$/m);assert.ok(body.includes(canonical+"/sitemap.xml"));
  });
- await check("sitemap contains exactly eight released canonical pages",async()=>{
+ await check("sitemap contains exactly ten released canonical pages",async()=>{
   const response=await request("/sitemap.xml");assert.equal(response.status,200);
   const urls=[...(await response.text()).matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);assert.deepEqual([...urls].sort(),paths.map(path=>canonical+path).sort());
  });
