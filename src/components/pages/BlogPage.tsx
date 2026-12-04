@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import {
-  ArrowRight, BookOpen, CalendarDays, Coffee, Images, Leaf, Newspaper, Sparkles,
+  ArrowRight, BookOpen, CalendarDays, Bean, Images, Leaf, Newspaper, Sparkles,
 } from "lucide-react";
 import { BLOG_CATEGORIES, filterBlogPosts, type BlogCategory } from "@/data/blog";
 import { PHOTOS } from "@/lib/site";
@@ -82,7 +82,7 @@ export function BlogPage() {
         )}
 
         <div className="trc-blog-coming-grid" aria-label="What to expect from our journal">
-          <div><Coffee size={30} aria-hidden="true"/><h3>Coffee Culture</h3><p>Notes on the café&apos;s coffees and favourite drinks, once approved.</p></div>
+          <div><Bean size={30} aria-hidden="true"/><h3>Coffee Culture</h3><p>Notes on the café&apos;s coffees and favourite drinks, once approved.</p></div>
           <div><Leaf size={30} aria-hidden="true"/><h3>Food & Flavours</h3><p>Menus, seasonal highlights and kitchen stories from our team.</p></div>
           <div><Newspaper size={30} aria-hidden="true"/><h3>Café Updates</h3><p>Official announcements, events and celebrations.</p></div>
         </div>
@@ -90,7 +90,7 @@ export function BlogPage() {
 
       <section className="trc-blog-bottom">
         <div className="page-width trc-blog-bottom-inner">
-          <div><span className="script">Good Coffee, Brighter Days</span><h2>Come Make a Story With Us</h2></div>
+          <div><span className="script">Good Bean, Brighter Days</span><h2>Come Make a Story With Us</h2></div>
           <p>Share a coffee, enjoy a meal and make a moment worth remembering.</p>
           <Link href="/reservation">BOOK A TABLE <ArrowRight size={18} aria-hidden="true"/></Link>
         </div>

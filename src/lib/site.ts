@@ -4,6 +4,7 @@ export const CAFE = {
   whatsapp: "919935754959",
   displayPhone: "+91 99357 54959",
   mapUrl: "https://maps.app.goo.gl/hFJA5p2F91QixMgQ7",
+  addressLine: "Prayag Chaupati, Sarojini Naidu Marg",
   location: "Prayagraj, Uttar Pradesh",
   // Keep true until the owner confirms the actual menu, prices and fulfilment.
   demoMenu: true

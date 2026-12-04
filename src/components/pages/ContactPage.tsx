@@ -59,7 +59,7 @@ export function ContactPage() {
       </div>
 
       <section className="page-width trc-contact-info" aria-label="Café contact information">
-        <div><MapPin size={36} aria-hidden="true"/><span><strong>Visit Us</strong><small>{CAFE.location}</small></span></div>
+        <div><MapPin size={36} aria-hidden="true"/><span><strong>Visit Us</strong><small>{CAFE.addressLine}, {CAFE.location}</small></span></div>
         <div><Phone size={36} aria-hidden="true"/><span><strong>Call Us</strong><a href={"tel:+" + CAFE.whatsapp}>{CAFE.displayPhone}</a></span></div>
         <div><MessageCircle size={36} aria-hidden="true"/><span><strong>WhatsApp</strong><a href={waLink("Hello The Rouché Café.")} target="_blank" rel="noopener noreferrer">Chat with our team</a></span></div>
         <div><Clock3 size={36} aria-hidden="true"/><span><strong>Opening Hours</strong><small>Confirm with café before visiting</small></span></div>
@@ -157,7 +157,7 @@ export function ContactPage() {
           <span className="trc-contact-eyebrow">FIND US HERE</span>
           <h2 id="trc-contact-location-title">Find Us Here</h2>
           <p>Come visit The Rouché Café and enjoy a welcoming space in Prayagraj.</p>
-          <div><MapPin size={24} aria-hidden="true"/><span><strong>Our Location</strong>{CAFE.location}</span></div>
+          <div><MapPin size={24} aria-hidden="true"/><span><strong>Our Location</strong>{CAFE.addressLine}, {CAFE.location}</span></div>
           <div><Clock3 size={24} aria-hidden="true"/><span><strong>Opening Hours</strong>Contact the café to confirm today&apos;s timings.</span></div>
           <div><Phone size={24} aria-hidden="true"/><span><strong>Contact Number</strong><a href={"tel:+" + CAFE.whatsapp}>{CAFE.displayPhone}</a></span></div>
           <div><MessageCircle size={24} aria-hidden="true"/><span><strong>WhatsApp</strong><a href={waLink("Hello The Rouché Café, could you share your opening hours?")}

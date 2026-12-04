@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { Coffee, MapPin, MessageCircle, Phone, Instagram, Facebook, Youtube, Linkedin } from "lucide-react";
+import { MapPin, MessageCircle, Phone, Instagram, Facebook, Youtube, Linkedin } from "lucide-react";
 import { VERIFIED_SOCIAL_PROFILES } from "@/lib/social";
 import { CAFE, waLink } from "@/lib/site";
+import { BLOG_POSTS } from "@/data/blog";
 import { MAIN_NAVIGATION } from "@/lib/navigation";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { OpenWhatsApp } from "@/components/ui/CafePrimitives";
@@ -46,14 +47,14 @@ export function SiteFooter() {
         <div>
           <h3>QUICK LINKS</h3>
           <nav aria-label="Footer navigation">
-            {MAIN_NAVIGATION.map(({ href, label }) => (
+            {MAIN_NAVIGATION.filter(({ href }) => href !== "/blog" || BLOG_POSTS.length > 0).map(({ href, label }) => (
               <Link key={href} href={href}>{label}</Link>
             ))}
           </nav>
         </div>
         <div>
           <h3>VISITING HOURS</h3>
-          <p>Opening hours will be updated after confirmation by the café.</p>
+          <p>Please check with the café for today’s opening hours.</p>
           <OpenWhatsApp
             message="Hello The Rouché Café, could you confirm your opening hours?"
             className="footer-chat"
@@ -63,7 +64,7 @@ export function SiteFooter() {
         </div>
         <div>
           <h3>CONTACT US</h3>
-          <p><MapPin size={17} aria-hidden="true" /> {CAFE.location}</p>
+          <p><MapPin size={17} aria-hidden="true" /> <a href={CAFE.mapUrl} target="_blank" rel="noopener noreferrer">{CAFE.addressLine}, {CAFE.location}</a></p>
           <p>
             <Phone size={17} aria-hidden="true" />
             <a href={`tel:+${CAFE.whatsapp}`}>{CAFE.displayPhone}</a>
@@ -74,10 +75,6 @@ export function SiteFooter() {
               Chat on WhatsApp
             </a>
           </p>
-        </div>
-        <div className="storefront" aria-hidden="true">
-          <Coffee size={70} />
-          <span>THE ROUCHÉ CAFÉ</span>
         </div>
       </div>
       <div className="footer-bottom page-width">

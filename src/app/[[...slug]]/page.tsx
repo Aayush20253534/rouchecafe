@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const description = descriptionFor(route);
   const canonical = canonicalFor(route, base);
   const index = shouldIndex(route, base);
-  const title = PAGE_TITLES[route];
+  const title = route === "home" ? "Open-Air Café in Prayagraj" : PAGE_TITLES[route];
 
   return {
     title,
@@ -34,13 +34,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         description,
         siteName: "The Rouché Café",
         locale: "en_IN",
-        images: [{ url: new URL("/rouche-logo.webp", base).toString(), alt: "The Rouché Café logo" }],
+        images: [{ url: new URL("/images/cafe/exterior.webp", base).toString(), alt: "Exterior of The Rouché Café" }],
       },
       twitter: {
-        card: "summary",
+        card: "summary_large_image",
         title: title + " | The Rouché Café",
         description,
-        images: [new URL("/rouche-logo.webp", base).toString()],
+        images: [new URL("/images/cafe/exterior.webp", base).toString()],
       },
     } : {}),
   };

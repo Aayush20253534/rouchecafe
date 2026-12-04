@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
-  ArrowRight, CakeSlice, ChefHat, Coffee, Flame, Gift, Heart,
+  ArrowRight, CakeSlice, CalendarDays, ChefHat, Bean, Flame, Gift, Heart,
   Info, Leaf, Search, Sandwich, ShoppingBag, Sparkles,
   Truck, UtensilsCrossed, X,
   type LucideIcon,
@@ -28,7 +28,8 @@ const FILTERS: { label: MenuFilter; icon: LucideIcon | null }[] = [
 ];
 
 const CATEGORY_ICONS: Record<string, LucideIcon> = {
-  "Coffee & Beverages": Coffee,
+  "Coffee": Bean,
+  "Coffee & Add-ons": Bean,
   "Breakfast & Brunch": CakeSlice,
   "Snacks & Starters": Flame,
   "Pasta & Italian": UtensilsCrossed,
@@ -110,22 +111,22 @@ export function MenuPage({ add, cart, change }: Props) {
           description="A delightful selection of artisan coffees, freshly prepared meals, and irresistible desserts."
           image="/images/cafe/menu-heart-latte.webp"
         >
-          <ButtonLink href="#browse"><ShoppingBag size={18} aria-hidden="true"/> ORDER ONLINE <ArrowRight size={18} aria-hidden="true"/></ButtonLink>
-          <ButtonLink href="/reservation" light><Coffee size={18} aria-hidden="true"/> DINE AT CAFÉ</ButtonLink>
+          <ButtonLink href="#browse"><ShoppingBag size={18} aria-hidden="true"/> {CAFE.demoMenu ? "BROWSE MENU" : "ORDER ONLINE"} <ArrowRight size={18} aria-hidden="true"/></ButtonLink>
+          <ButtonLink href="/reservation" light><CalendarDays size={18} aria-hidden="true"/> DINE AT CAFÉ</ButtonLink>
         </Hero>
       </div>
       <FeatureStrip features={[
-        { icon: <Truck/>, title: "ORDER ONLINE", desc: "Browse our food favourites" },
+        { icon: <Truck/>, title: CAFE.demoMenu ? "BROWSE MENU" : "ORDER ONLINE", desc: "Browse our food favourites" },
         { icon: <ShoppingBag/>, title: "TAKEAWAY", desc: "Pick up at your convenience" },
         { icon: <UtensilsCrossed/>, title: "DINE IN", desc: "Enjoy the full café experience" },
         { icon: <Leaf/>, title: "FRESH & QUALITY", desc: "Made with thoughtful ingredients" },
       ]}/>
 
       <section className="section page-width trc-menu-browse" id="browse" aria-label="Browse café menu">
-        <SectionHeading eyebrow="OUR MENU" title="Browse & Order Your Favourites" />
+        <SectionHeading eyebrow="OUR MENU" title={CAFE.demoMenu ? "Browse Your Favourites" : "Browse & Order Your Favourites"} />
         <CoffeeBeanRule className="trc-menu-heading-rule"/>
 
-        <p className="demo-note">Images illustrate the dishes. Café plating may vary.</p>
+        <p className="demo-note">{CAFE.demoMenu ? "Online ordering is not available yet. You can browse the menu and preview a cart. " : ""}Images illustrate the dishes; plating may vary.</p>
 
         <div className="trc-menu-toolbar">
           <label className="trc-menu-search">
@@ -173,7 +174,7 @@ export function MenuPage({ add, cart, change }: Props) {
                 All Categories
               </button>
               {categories.map((name) => {
-                const Icon = CATEGORY_ICONS[name] ?? Coffee;
+                const Icon = CATEGORY_ICONS[name] ?? UtensilsCrossed;
                 const available = menu.some((item) => item.category === name);
                 return (
                   <button
@@ -214,7 +215,7 @@ export function MenuPage({ add, cart, change }: Props) {
               </div>
             ) : (
               sections.map(({ name, items }) => {
-                const Icon = CATEGORY_ICONS[name] ?? Coffee;
+                const Icon = CATEGORY_ICONS[name] ?? UtensilsCrossed;
                 return (
                   <section className="trc-menu-category" key={name} aria-label={name}>
                     <div className="trc-menu-category-heading">

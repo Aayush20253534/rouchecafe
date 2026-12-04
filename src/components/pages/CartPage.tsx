@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import {
-  ArrowLeft, ArrowRight, Coffee, Heart, Leaf, Minus, PackageCheck,
+  ArrowLeft, ArrowRight, Bean, Heart, Leaf, Minus, PackageCheck,
   Plus, ShoppingBag, ShoppingCart, Trash2, Truck, Info,
 } from "lucide-react";
 import type { Cart } from "@/types/cart";
@@ -120,7 +120,7 @@ export function CartPage({ cart, change, clear, add }: Props) {
         { icon: <Truck/>, title: "ORDER ENQUIRY", desc: "Confirmation via WhatsApp" },
         { icon: <PackageCheck/>, title: "FRESHLY PREPARED", desc: "Food made with care" },
         { icon: <Leaf/>, title: "QUALITY INGREDIENTS", desc: "Thoughtfully selected" },
-        { icon: <Coffee/>, title: "COFFEE & MORE", desc: "Café favourites" },
+        { icon: <Bean/>, title: "COFFEE & MORE", desc: "Café favourites" },
       ]}/>
     </div>
   );

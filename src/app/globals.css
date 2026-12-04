@@ -337,8 +337,6 @@ p{line-height:1.6}
 .footer-main p{font-size:12px;margin:0 0 11px;display:flex;align-items:flex-start;gap:7px;line-height:1.55}
 .footer-main p svg{color:#edb960;flex-shrink:0}
 .footer-main .footer-chat{color:#edc68b;text-decoration:underline}
-.footer-main .storefront{display:flex;align-items:center;flex-direction:column;justify-content:center;color:#dbae56;gap:8px}
-.storefront span{font:600 13px "Cormorant Garamond",serif;text-align:center}
 .footer-bottom{border-top:1px solid #ae893d;display:flex;justify-content:space-between;padding:12px 0;font-size:11px}
 .footer-bottom a{font-size:11px}
 .footer-line{margin:0 12px;color:#b99753}
@@ -382,7 +380,6 @@ p{line-height:1.6}
   .signature-grid{grid-template-columns:repeat(3,1fr)}
   .promo-grid{grid-template-columns:1fr 1fr}
   .footer-main{grid-template-columns:1.1fr 1fr 1fr 1.1fr}
-  .footer-main .storefront{display:none}
   .footer-main>div{padding-left:10px!important}
   .footer-main>div:first-child{padding-left:0!important}
   .promise-grid>div{padding:25px}
