@@ -1,5 +1,6 @@
 import { BLOG_POSTS, publishedBlogPosts, type BlogPost } from "@/data/blog";
-import { CAFE, PHOTOS, menu, type MenuItem } from "@/lib/site";
+import { CAFE, menu, type MenuItem } from "@/lib/site";
+import { SEO_IMAGES } from "@/lib/seo-images";
 import { isPageKey, type PageKey } from "@/lib/routes";
 
 type PageDetails = { path: string; title: string; description: string; image: string; imageAlt: string };
@@ -15,15 +16,15 @@ const EXPERIENCES: readonly ContentRoute[] = [
   { kind: "experience", key: "open-air", path: "/open-air-cafe-prayagraj",
     title: "Open-Air Café in Prayagraj — Outdoor Seating",
     description: "Explore the open-air seating and evening ambience at The Rouché Café in Prayagraj. See café photos, get directions and request a table.",
-    image: PHOTOS.hero, imageAlt: "The illuminated Rouché Café exterior" },
+    image: SEO_IMAGES.outdoor.src, imageAlt: SEO_IMAGES.outdoor.alt },
   { kind: "experience", key: "coffee", path: "/coffee-shop-prayagraj",
     title: "Coffee Shop in Prayagraj",
     description: "Plan a coffee break at The Rouché Café at Prayag Chaupati. Explore the coffee experience and contact the café for the current drinks menu.",
-    image: PHOTOS.coffee, imageAlt: "Heart-shaped latte art in a white cup" },
+    image: SEO_IMAGES.coffee.src, imageAlt: SEO_IMAGES.coffee.alt },
   { kind: "experience", key: "faq", path: "/faq",
     title: "Frequently Asked Questions — Plan Your Café Visit",
     description: "Find answers about The Rouché Café in Prayagraj, including location, outdoor seating, reservations, current menu and how to confirm opening hours.",
-    image: PHOTOS.team, imageAlt: "The café team at the service counter" },
+    image: SEO_IMAGES.team.src, imageAlt: SEO_IMAGES.team.alt },
 ];
 
 const MENU_GROUPS = [
