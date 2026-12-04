@@ -11,12 +11,12 @@ const LIVE_ORIGIN = "https://www.rouchecafe.com";
 
 const DESCRIPTIONS: Record<PageKey, string> = {
   home: "Visit The Rouché Café, an open-air café at Prayag Chaupati in Prayagraj. Browse the menu, get directions or request a table on WhatsApp.",
-  about: "Learn about The Rouché Café in Prayagraj, a welcoming place for coffee, food and spending time together.",
+  about: "Discover The Rouché Café at Prayag Chaupati, Prayagraj, its open-air setting, team and atmosphere for coffee and casual dining.",
   menu: "Browse the sample food and drinks at The Rouché Café in Prayagraj. Contact the café for the current menu, prices and availability.",
   reservation: "Request a table at The Rouché Café in Prayagraj through WhatsApp. Preferred dates and times require confirmation by café staff.",
   gallery: "Explore the open-air seating, meet the team behind the counter, and see the drinks at The Rouché Café in Prayagraj.",
   blog: "The Rouché Café journal will feature confirmed café news, coffee stories and events in Prayagraj.",
-  contact: "Contact The Rouché Café in Prayagraj, Uttar Pradesh by phone or WhatsApp. Open our official Google Maps location.",
+  contact: "Find The Rouché Café on Sarojini Naidu Marg, Prayag Chaupati, Prayagraj, Uttar Pradesh, India. Get directions or contact us by phone or WhatsApp.",
   cart: "Review selected café menu items in your shopping cart.",
   checkout: "Review your café order enquiry before contacting the café.",
 };

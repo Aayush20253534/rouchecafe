@@ -31,11 +31,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title,
     description,
-    robots: { index, follow: index, googleBot: { index, follow: index } },
+    robots: { index, follow: index, googleBot: { index, follow: index, ...(index ? { "max-image-preview": "large" as const, "max-snippet": -1, "max-video-preview": -1 } : {}) } },
     ...(canonical ? { alternates: { canonical } } : {}),
     ...(index && canonical && base ? {
       openGraph: {
-        type: "website",
+        ...(route.kind === "article" ? { type: "article" as const, publishedTime: route.post.datePublished } : { type: "website" as const }),
         url: canonical,
         title: title + " | The Rouché Café",
         description,
