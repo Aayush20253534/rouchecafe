@@ -5,19 +5,19 @@ import { ButtonLink, Hero, Photo } from "@/components/ui/CafePrimitives";
 import { BotanicalSprig, CoffeeBeanRule } from "@/components/ui/CafeDecorations";
 
 const values = [
-  { icon: Leaf, title: "Thoughtful Ingredients", text: "We source ingredients thoughtfully, because great food starts with quality." },
-  { icon: Coffee, title: "Crafted with Care", text: "Every cup and every dish is made with passion, not just process." },
+  { icon: Leaf, title: "Thoughtful Ingredients", text: "Food and coffee are part of the time you spend together." },
+  { icon: Coffee, title: "Crafted with Care", text: "Make a coffee break part of your day." },
   { icon: Users, title: "A Place to Belong", text: "More than a café. It is a space where you can feel at home." },
 ];
 
 const moments = [
-  { image: PHOTOS.hero, title: "Your Coffee Corner", text: "Find your perfect spot, whether it is a quiet moment alone or a productive work session." },
+  { image: PHOTOS.hero, title: "Your Coffee Corner", text: "Enjoy a quiet coffee break or ask the team about seating for your plans." },
   { image: PHOTOS.team, title: "Good Food, Great Company", text: "Share delicious meals, laughter and unforgettable moments with friends and family." },
-  { image: PHOTOS.brownie, title: "Sweet Endings", text: "From classic desserts to signature creations, every bite is a celebration." },
+  { image: PHOTOS.brownie, title: "Sweet Endings", text: "Browse the menu preview and ask the team what desserts are available today." },
 ];
 
 const promises = [
-  { icon: Leaf, title: "Quality Ingredients", text: "Fresh, seasonal and carefully sourced." },
+  { icon: Leaf, title: "Quality Ingredients", text: "Ask the café about ingredients and dietary requirements." },
   { icon: ChefHat, title: "Freshly Prepared Favourites", text: "From our kitchen to your table, with love." },
   { icon: Heart, title: "Warm Hospitality", text: "Friendly faces and genuine care, always." },
   { icon: Coffee, title: "Relaxed Ambience", text: "A calm space to unwind, connect and enjoy." },
@@ -48,7 +48,7 @@ export function AboutPage() {
         <div className="trc-story-copy">
           <CoffeeBeanRule className="trc-story-rule"/>
           <h2 id="trc-about-story-title">THE STORY BEHIND THE ROUCHÉ</h2>
-          <p>The Rouché Café was born from a simple idea — to create a welcoming neighbourhood café where good coffee, honest food and meaningful moments come together. It&apos;s a space designed for everyone, from the early risers and busy professionals to friends, families and dreamers.</p>
+          <p>The Rouché Café is an open-air café at Prayag Chaupati on Sarojini Naidu Marg in Prayagraj. Our setting brings coffee, casual dining and conversation together. Take a look at the gallery to see the café, or explore our open-air experience before planning a visit.</p>
           <span className="script">Good Food&nbsp; • &nbsp;Good People&nbsp; • &nbsp;Better Days</span>
         </div>
       </section>
@@ -119,7 +119,7 @@ export function AboutPage() {
         <div className="trc-about-cta-content">
           <CoffeeBeanRule/>
           <h2 id="trc-about-cta-title">YOUR TABLE IS WAITING</h2>
-          <p>Celebrate, catch up, or simply take a break.<br/>Book your table and let us take care of the rest.</p>
+          <p>Catch up or simply take a break.<br/>Request your preferred table time; the café will confirm availability.</p>
           <ButtonLink href="/reservation">BOOK A TABLE <Armchair size={17} aria-hidden="true"/></ButtonLink>
         </div>
       </section>
