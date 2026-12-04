@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/home", destination: "/", permanent: true },
+      { source: "/:path*", has: [{ type: "host", value: "rouchecafe\\.com" }], destination: "https://www.rouchecafe.com/:path*", permanent: true },
       {
         source: "/:path*",
         has: [{ type: "host", value: "rouchecafe-sigma\\.vercel\\.app" }],
