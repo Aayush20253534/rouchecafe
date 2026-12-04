@@ -80,6 +80,7 @@ export function QuickTableRequest() {
       {validReady && (
         <a className="trc-quick-whatsapp-link"
           href={waLink(formatReservationRequest(details))}
+          data-analytics-event="reservation_whatsapp_click"
           target="_blank" rel="noopener noreferrer">
           <MessageCircle size={18} aria-hidden="true"/>
           OPEN WHATSAPP REQUEST <ArrowRight size={17} aria-hidden="true"/>

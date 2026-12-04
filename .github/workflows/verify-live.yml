@@ -16,3 +16,7 @@ jobs:
           node-version: '22'
       - name: Verify live canonical site without authentication or secrets
         run: node scripts/verify-production.mjs --live
+
+      - name: Check public crawler responses and ownership files
+        if: always()
+        run: node scripts/audit-crawlers.mjs
