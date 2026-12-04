@@ -56,6 +56,13 @@ try{
  await check("LLM fact sheet",async()=>{const response=await request("/llms.txt");assert.equal(response.status,200);const body=await response.text();assert.ok(body.includes(canonical+"/faq"));assert.ok(body.includes("Prayag Chaupati"));});
  await check("unknown and unpublished routes return 404",async()=>{for(const path of ["/not-a-cafe-page","/menu/coffee","/blog/coffee-break-in-prayagraj","/celebrations"])assert.equal((await request(path)).status,404);});
  await check("legacy home redirects",async()=>{const response=await request("/home",{redirect:"manual"});assert.equal(response.status,308);assert.equal(new URL(response.headers.get("location"),origin).pathname,"/");});
+ if(external) await check("canonical redirects from apex and Vercel alias",async()=>{
+  for(const host of ["https://rouchecafe.com","https://rouchecafe-sigma.vercel.app"]){
+   const response=await fetch(host+"/faq",{redirect:"manual",signal:AbortSignal.timeout(20000)});
+   assert.ok([301,308].includes(response.status),host+" must redirect permanently");
+   assert.equal(new URL(response.headers.get("location"),host).toString(),canonical+"/faq");
+  }
+ });
  console.log(JSON.stringify({origin,total:checks.length,passed:checks.filter(c=>c.ok).length,failed:checks.filter(c=>!c.ok)},null,2));
  if(checks.some(c=>!c.ok))process.exitCode=1;
 }finally{if(server){server.kill("SIGTERM");await sleep(350);if(server.exitCode===null)server.kill("SIGKILL");}}
