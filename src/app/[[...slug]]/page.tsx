@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import CafeSite from "@/components/CafeSite";
+import { shareImageFor } from "@/lib/seo-images";
 import { PAGE_TITLES } from "@/lib/routes";
 import { resolveSiteRoute } from "@/lib/content-routes";
 import { ContentPage } from "@/components/pages/ContentPage";
@@ -25,6 +26,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const image = route.kind === "legacy" ? "/images/cafe/exterior.webp" : route.image;
   const imageAlt = route.kind === "legacy" ? "Exterior of The Rouché Café" : route.imageAlt;
 
+  const share = shareImageFor(route.kind === "legacy" ? (route.key === "home" ? "/" : "/" + route.key) : route.path);
+  const socialImage = share?.src ?? image;
   return {
     title,
     description,
@@ -38,13 +41,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         description,
         siteName: "The Rouché Café",
         locale: "en_IN",
-        images: [{ url: new URL(image, base).toString(), alt: imageAlt }],
+        images: [{ url: new URL(socialImage, base).toString(), alt: share?.alt ?? imageAlt, ...(share ? { width: share.width, height: share.height } : {}) }],
       },
       twitter: {
         card: "summary_large_image",
         title: title + " | The Rouché Café",
         description,
-        images: [new URL(image, base).toString()],
+        images: [new URL(socialImage, base).toString()],
       },
     } : {}),
   };
