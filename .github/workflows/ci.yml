@@ -18,9 +18,19 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: TypeScript check
         run: npm run typecheck
-      - name: Menu logic tests
+      - name: Unit and SEO regression tests
         run: npm test
-      - name: Production build
+      - name: Unconfigured build (fail-closed SEO)
         run: npm run build
       - name: Route and SEO smoke tests
         run: npm run smoke
+      - name: Canonical production build
+        run: npm run build
+        env:
+          NEXT_PUBLIC_SITE_URL: https://www.rouchecafe.com
+          VERCEL_ENV: production
+      - name: Production SEO, images and schema smoke tests
+        run: npm run smoke:production
+        env:
+          NEXT_PUBLIC_SITE_URL: https://www.rouchecafe.com
+          VERCEL_ENV: production
