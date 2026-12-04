@@ -14,6 +14,8 @@ export function GET() {
   "Map: " + CAFE.mapUrl,
   "Table requests via WhatsApp are not confirmed bookings until the café replies.",
   "Confirm opening hours, current menu, prices, seating and facilities directly with the café.",
+  "Prayagraj is also known as Allahabad; table-request times use Indian Standard Time (IST).",
+  "The visitor FAQ includes English and Hindi answers.",
   "",
   "## Official visitor pages",
   "- [About the café](" + url("/about") + ")",

@@ -22,7 +22,7 @@ export function pageStructuredData(route: SiteRoute, base: URL | null) {
   {"@type":"WebSite","@id":siteId,url:home,name:CAFE.name,inLanguage:"en-IN",publisher:{"@id":cafeId}},
   {"@type":isFaq?"FAQPage":"WebPage","@id":url+"#webpage",url,name:title,description,inLanguage:"en-IN",isPartOf:{"@id":siteId},about:{"@id":cafeId},
    ...(url!==home?{breadcrumb:{"@id":url+"#breadcrumb"}}:{}),
-   ...(isFaq?{mainEntity:VISITOR_FAQS.map(f=>({"@type":"Question",name:f.question,acceptedAnswer:{"@type":"Answer",text:f.answer+(f.link?" "+f.link.label+".":"")}}))}:{})},
+   ...(isFaq?{mainEntity:VISITOR_FAQS.map(f=>({"@type":"Question",name:f.question,...(f.lang?{inLanguage:f.lang}:{}),acceptedAnswer:{"@type":"Answer",text:f.answer+(f.link?" "+f.link.label+".":"")}}))}:{})},
  ];
  if(url!==home) graph.push({"@type":"BreadcrumbList","@id":url+"#breadcrumb",itemListElement:items.map((item,i)=>({"@type":"ListItem",position:i+1,...item}))});
  if(route.kind==="article") graph.push({"@type":"BlogPosting","@id":url+"#article",headline:title,description,datePublished:route.post.datePublished,image:new URL(route.image,base).toString(),mainEntityOfPage:{"@id":url+"#webpage"},publisher:{"@id":cafeId},inLanguage:"en-IN"});

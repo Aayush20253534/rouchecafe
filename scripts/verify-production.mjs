@@ -51,7 +51,7 @@ try{
   const schema=[...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
   assert.ok(schema.some(s=>s["@type"]==="CafeOrCoffeeShop"));
   assert.ok(schema.some(s=>s["@graph"]?.some(n=>n["@type"]==="WebSite")));
-  if(path==="/faq"){const faq=schema.flatMap(s=>s["@graph"]||[]).find(n=>n["@type"]==="FAQPage");assert.ok(faq);assert.equal(faq.mainEntity.length,9);for(const q of faq.mainEntity)assert.ok(html.includes(q.name));}
+  if(path==="/faq"){const faq=schema.flatMap(s=>s["@graph"]||[]).find(n=>n["@type"]==="FAQPage");assert.ok(faq);assert.equal(faq.mainEntity.length,15);for(const q of faq.mainEntity)assert.ok(html.includes(q.name));}
  });
  for(const path of ["/menu","/blog","/cart","/checkout"])await check("noindex "+path,async()=>{
   const response=await request(path);assert.equal(response.status,200);assert.match(await response.text(),/<meta name="robots" content="noindex, nofollow"/);
