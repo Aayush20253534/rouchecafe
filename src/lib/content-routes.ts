@@ -1,4 +1,4 @@
-import { BLOG_POSTS, type BlogPost } from "@/data/blog";
+import { BLOG_POSTS, publishedBlogPosts, type BlogPost } from "@/data/blog";
 import { CAFE, PHOTOS, menu, type MenuItem } from "@/lib/site";
 import { isPageKey, type PageKey } from "@/lib/routes";
 
@@ -50,12 +50,7 @@ export function contentRoutes({
   approvedCategories = APPROVED_MENU_CATEGORIES, items = menu,
 }: ContentOptions = {}): ContentRoute[] {
   const result = [...EXPERIENCES];
-  const seen = new Set<string>();
-  for (const post of posts) {
-    if (!validSlug.test(post.slug) || seen.has(post.slug) || !post.title.trim() ||
-        !post.excerpt.trim() || !post.image.trim() || !post.content.some(p => p.trim()) ||
-        !/^\d{4}-\d{2}-\d{2}$/.test(post.datePublished) || Number.isNaN(Date.parse(post.datePublished))) continue;
-    seen.add(post.slug);
+  for (const post of publishedBlogPosts(posts)) {
     result.push({ kind: "article", post, path: "/blog/" + post.slug, title: post.title,
       description: post.excerpt, image: post.image, imageAlt: post.title });
   }
