@@ -9,6 +9,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { CAFE, categories, menu } from "@/lib/site";
+import { contentRoutes } from "@/lib/content-routes";
 import { filterMenu, cartItemCount, cartSubtotal, type MenuFilter } from "@/lib/menu-utils";
 import type { Cart } from "@/types/cart";
 import { FeatureStrip, Hero, ButtonLink, SectionHeading, Photo } from "@/components/ui/CafePrimitives";
@@ -39,6 +40,8 @@ const CATEGORY_ICONS: Record<string, LucideIcon> = {
   "Chef's Special": ChefHat,
   "Rouché Combo": Gift,
 };
+
+const categoryPages = contentRoutes().filter(route => route.kind === "menu-category");
 
 const FAVOURITES_KEY = "rouche-menu-favourites";
 
@@ -128,6 +131,7 @@ export function MenuPage({ add, cart, change }: Props) {
 
         <p className="demo-note">{CAFE.demoMenu ? "This is a sample menu. Confirm current dishes and prices with the café. Online ordering is not available yet. " : ""}Images illustrate the dishes; plating may vary.</p>
 
+        {categoryPages.length > 0 && <nav className="seo-discovery-links" aria-label="Menu category pages">{categoryPages.map(route => <Link key={route.path} href={route.path}>{route.title}</Link>)}</nav>}
         <div className="trc-menu-toolbar">
           <label className="trc-menu-search">
             <Search size={19} aria-hidden="true" />
