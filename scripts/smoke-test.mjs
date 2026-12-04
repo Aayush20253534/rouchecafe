@@ -37,7 +37,7 @@ async function check(path, status, fragments = []) {
 
 try {
   await ready();
-  const routes = ["/", "/about", "/menu", "/reservation", "/gallery", "/blog", "/contact", "/cart", "/checkout"];
+  const routes = ["/", "/about", "/menu", "/reservation", "/gallery", "/blog", "/contact", "/cart", "/checkout", "/open-air-cafe-prayagraj", "/coffee-shop-prayagraj", "/faq"];
   for (const path of routes) {
     await check(path, 200, ['<h1', "Rouché"]);
   }
@@ -46,11 +46,18 @@ try {
   assert.equal(new URL(legacyHome.headers.get("location"), base).pathname, "/");
   await check("/does-not-exist", 404, ["This page is not on the menu"]);
   await check("/about/extra", 404);
+  await check("/menu/coffee", 404);
+  await check("/blog/coffee-break-in-prayagraj", 404);
+  await check("/faq/extra", 404);
+  await check("/celebrations", 404);
+  await check("/open-air-cafe-prayagraj", 200, ["Outdoor Seating", "Enjoy coffee outdoors", "noindex"]);
+  await check("/coffee-shop-prayagraj", 200, ["A coffee break in Prayagraj", "noindex"]);
+  await check("/faq", 200, ["Where is The Rouché Café located?", "How do I reserve a table?", "noindex"]);
   await check("/robots.txt", 200, ["Disallow: /"]);
   const sitemap = await check("/sitemap.xml", 200);
   assert.ok(!sitemap.body.includes("localhost"), "Sitemap must never publish localhost URLs");
   assert.ok(!sitemap.body.includes("<loc>"), "Unconfigured builds must not publish sitemap entries");
-  const homepage = await check("/", 200, ["application/ld+json", "maps.app.goo.gl"]);
+  const homepage = await check("/", 200, ["application/ld+json", "maps.app.goo.gl", 'href="/open-air-cafe-prayagraj"', 'href="/coffee-shop-prayagraj"', 'href="/faq"']);
   assert.ok(homepage.body.includes("noindex"), "Without a real production URL, the site should be noindex");
   await check("/cart", 200, ["noindex"]);
   await check("/checkout", 200, ["noindex"]);
