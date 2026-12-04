@@ -5,7 +5,7 @@ import Link from "next/link";
 import {
   ArrowRight, BookOpen, CalendarDays, Bean, Images, Leaf, Newspaper, Sparkles,
 } from "lucide-react";
-import { BLOG_CATEGORIES, BLOG_POSTS, filterBlogPosts, type BlogCategory } from "@/data/blog";
+import { BLOG_CATEGORIES, publishedBlogPosts, filterBlogPosts, type BlogCategory } from "@/data/blog";
 import { PHOTOS } from "@/lib/site";
 import { Hero, Photo } from "@/components/ui/CafePrimitives";
 import { BotanicalSprig, CoffeeBeanRule } from "@/components/ui/CafeDecorations";
@@ -31,9 +31,9 @@ export function BlogPage() {
       <section className="page-width trc-blog-content" aria-label="Café journal">
         <div className="trc-blog-heading">
           <span className="trc-blog-eyebrow">FROM THE ROUCHÉ CAFÉ</span>
-          <h2>{BLOG_POSTS.length ? "Explore Our Café Journal" : "Something Wonderful Is Brewing"}</h2>
+          <h2>{publishedBlogPosts().length ? "Explore Our Café Journal" : "Something Wonderful Is Brewing"}</h2>
           <CoffeeBeanRule/>
-          <p>{BLOG_POSTS.length ? "Discover stories, guides and updates from The Rouché Café." : "Once the café provides its first stories, they will appear here with proper titles, dates and photographs."}</p>
+          <p>{publishedBlogPosts().length ? "Discover stories, guides and updates from The Rouché Café." : "Once the café provides its first stories, they will appear here with proper titles, dates and photographs."}</p>
         </div>
 
         <div className="trc-blog-filter" role="group" aria-label="Filter journal posts">
