@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const description = route.kind === "legacy" ? descriptionFor(route.key) : route.description;
   const canonical = route.kind === "legacy" ? canonicalFor(route.key, base) : base ? new URL(route.path, base).toString() : undefined;
   const index = route.kind === "legacy" ? shouldIndex(route.key, base) : Boolean(base);
-  const title = route.kind === "legacy" ? (route.key === "home" ? "Open-Air Café in Prayagraj" : PAGE_TITLES[route.key]) : route.title;
+  const title = route.kind === "legacy" ? (route.key === "home" ? "Café in Prayagraj — Coffee & Food" : PAGE_TITLES[route.key]) : route.title;
   const image = route.kind === "legacy" ? "/images/cafe/exterior.webp" : route.image;
   const imageAlt = route.kind === "legacy" ? "Exterior of The Rouché Café" : route.imageAlt;
 
