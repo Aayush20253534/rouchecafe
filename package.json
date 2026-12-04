@@ -11,13 +11,17 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
-    "smoke": "node scripts/smoke-test.mjs"
+    "smoke": "node scripts/smoke-test.mjs",
+    "images:seo": "node scripts/generate-seo-images.mjs",
+    "prebuild": "npm run images:seo",
+    "predev": "npm run images:seo"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",
     "next": "^15.3.0",
     "react": "^19.0.0",
-    "react-dom": "^19.0.0"
+    "react-dom": "^19.0.0",
+    "sharp": "^0.34.5"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.0",
