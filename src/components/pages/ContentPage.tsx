@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Bean, CalendarDays, Clock3, Coffee, MapPin, MessageCircle, Phone, Sun, Users } from "lucide-react";
 import type { ReactNode } from "react";
-import { CAFE, PHOTOS, money, waLink } from "@/lib/site";
+import { CAFE, money, waLink } from "@/lib/site";
 import { ButtonLink, Photo } from "@/components/ui/CafePrimitives";
+import { SEO_IMAGES } from "@/lib/seo-images";
 import type { ContentRoute } from "@/lib/content-routes";
 
 const FAQs = [
@@ -64,7 +65,7 @@ function OutdoorPage({ route }: {route: Experience}) {
     </header>
     <div className="seo-outdoor-facts"><span><Sun aria-hidden="true"/> Open-air seating</span><span><Coffee aria-hidden="true"/> Coffee & casual dining</span><span><MapPin aria-hidden="true"/> Sarojini Naidu Marg</span></div>
     <section className="seo-editorial-split">
-      <ImageFrame src={PHOTOS.team} alt="The café team behind the service counter" caption="A glimpse of our café"/>
+      <ImageFrame src={SEO_IMAGES.entrance.src} alt={SEO_IMAGES.entrance.alt} caption="Find the café at Prayag Chaupati"/>
       <div className="seo-editorial-copy"><span className="seo-kicker">A little closer to nature</span><h2>Enjoy coffee outdoors at Prayag Chaupati</h2><p>The Rouché Café is an open-air café on Sarojini Naidu Marg in Prayagraj. Greenery, warm evening lighting and outdoor seating make the setting part of the experience.</p><p>Take a look at our café photographs before planning a visit.</p><TextLink href="/gallery">Discover our atmosphere</TextLink></div>
     </section>
     <section className="seo-occasion-section" aria-labelledby="seo-occasion-heading">
@@ -88,7 +89,7 @@ function CoffeePage({route}: {route: Experience}) {
       <ImageFrame src={route.image} alt={route.imageAlt} priority caption="A moment for coffee"/>
       <div className="seo-coffee-copy"><span className="seo-kicker">Coffee at The Rouché Café</span><h1>Coffee Shop in Prayagraj</h1><p className="seo-coffee-tagline">Good coffee, brighter days.</p><p>{route.description}</p><div className="seo-content-actions"><ButtonLink href="/menu">EXPLORE MENU</ButtonLink><TextLink href="/reservation">Request a table</TextLink></div></div>
     </header>
-    <section className="seo-editorial-split seo-coffee-story"><div className="seo-editorial-copy"><span className="seo-kicker">Pause & enjoy</span><h2>A coffee break in Prayagraj</h2><p>Find The Rouché Café at {CAFE.addressLine}. Take a moment for coffee in the open-air setting, whether you are catching up with someone or planning a short stop during a visit to the city.</p><TextLink href="/open-air-cafe-prayagraj">See our outdoor experience</TextLink></div><ImageFrame src={PHOTOS.shake} alt="A shake being poured into a chocolate-lined glass" caption="A glimpse of café refreshments"/></section>
+    <section className="seo-editorial-split seo-coffee-story"><div className="seo-editorial-copy"><span className="seo-kicker">Pause & enjoy</span><h2>A coffee break in Prayagraj</h2><p>Find The Rouché Café at {CAFE.addressLine}. Take a moment for coffee in the open-air setting, whether you are catching up with someone or planning a short stop during a visit to the city.</p><TextLink href="/open-air-cafe-prayagraj">See our outdoor experience</TextLink></div><ImageFrame src={SEO_IMAGES.refreshments.src} alt={SEO_IMAGES.refreshments.alt} caption="A glimpse of café refreshments"/></section>
     <section className="seo-coffee-guide" aria-labelledby="seo-coffee-guide-heading"><div className="seo-section-intro"><span className="seo-kicker">A guide to coffee</span><h2 id="seo-coffee-guide-heading">Choose a drink for your taste</h2><p>Learn the differences between familiar coffee styles. These descriptions are general guidance, not a guarantee of current availability at the café.</p></div><div className="seo-drink-grid">{styles.map(({title,text,icon:Icon},i)=><div className="seo-drink-card" key={title}><div className="seo-drink-top"><Icon size={25} aria-hidden="true"/><span>0{i+1}</span></div><h3>{title}</h3><p>{text}</p></div>)}</div></section>
     <section className="seo-menu-note"><div><span className="seo-kicker">From the menu</span><h2>Find your next favourite</h2><p>{CAFE.demoMenu ? "Our online menu is a preview. Please contact the café for confirmed drinks and prices." : "Explore the current menu and ask our team about availability."}</p></div><div className="seo-content-actions"><ButtonLink href="/menu">BROWSE MENU</ButtonLink><TextLink href="/contact">Ask our team</TextLink></div></section>
   </>;
