@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { origin, canonicalURL, sitemapURLs, fingerprint, changes } from "./indexnow.mjs";
+import { origin, canonicalURL, sitemapURLs, fingerprint, changes, hasCanonical } from "./indexnow.mjs";
 test("only canonical public site URLs are accepted", () => {
   assert.equal(canonicalURL(origin + "/faq"), origin + "/faq");
   for (const url of ["https://rouchecafe.com/", "https://example.com/", origin+"/cart", origin+"/sitemap.xml", origin+"/?a=1"])
@@ -20,4 +20,10 @@ test("runtime and styling changes do not notify, content and JSON-LD changes do"
 test("snapshot diff includes added, updated and removed URLs only", () => {
   assert.deepEqual(changes({a:"1",b:"2",c:"3"},{a:"1",b:"4",d:"5"}),["b","c","d"]);
   assert.deepEqual(changes({a:"1"},{a:"1"}),[]);
+});
+
+test("canonical homepage accepts equivalent origin with or without slash", () => {
+ assert.equal(hasCanonical('<link rel="canonical" href="'+origin+'"/>', origin+"/"), true);
+ assert.equal(hasCanonical('<link href="'+origin+'/faq" rel="canonical"/>', origin+"/faq"), true);
+ assert.equal(hasCanonical('<a href="'+origin+'/faq">FAQ</a><link rel="canonical" href="'+origin+'"/>', origin+"/faq"), false);
 });

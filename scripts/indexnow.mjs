@@ -47,6 +47,11 @@ function noindex(response, html) {
   return /noindex/i.test(response.headers.get("x-robots-tag") || "") ||
     /<meta\b[^>]*name=["'](?:robots|bingbot)["'][^>]*content=["'][^"']*noindex/i.test(html);
 }
+export function hasCanonical(html, url) {
+  const tag = (html.match(/<link\b[^>]*>/gi) || []).find(tag => /\brel=["']canonical["']/i.test(tag));
+  const href = tag?.match(/\bhref=["']([^"']+)["']/i)?.[1];
+  try { return Boolean(href) && new URL(href).href === new URL(url).href; } catch { return false; }
+}
 async function snapshot(previous) {
   const keyResponse = await get(keyLocation);
   if (keyResponse.status !== 200 || (await keyResponse.text()).trim() !== key)
@@ -64,7 +69,7 @@ async function snapshot(previous) {
     const response = await get(url);
     if (response.status !== 200) throw new Error("Sitemap page unavailable: " + url);
     const html = await response.text();
-    if (noindex(response, html) || !html.includes('href="' + url + '"') || !html.includes('rel="canonical"'))
+    if (noindex(response, html) || !hasCanonical(html, url))
       throw new Error("Sitemap page not canonical/indexable: " + url);
     current[url] = fingerprint(html);
   }

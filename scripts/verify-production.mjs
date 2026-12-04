@@ -39,7 +39,10 @@ try{
  for(const path of paths)await check("indexable "+path,async()=>{
   const response=await request(path);assert.equal(response.status,200);const html=await response.text();
   assert.ok(/<h1(?:\s|>)/.test(html),"Missing server-rendered H1");
-  assert.ok(html.includes('href="'+canonical+path+'"')&&html.includes('rel="canonical"'),"Missing canonical");
+  const canonicalTag = (html.match(/<link\b[^>]*>/gi) || []).find(tag => /\brel=["']canonical["']/i.test(tag));
+  const canonicalHref = canonicalTag?.match(/\bhref=["']([^"']+)["']/i)?.[1];
+  assert.ok(canonicalHref, "Missing canonical");
+  assert.equal(new URL(canonicalHref).href, new URL(path, canonical).href, "Incorrect canonical");
   assert.match(html,/<meta name="robots" content="index, follow"/);
   const image=tag(html,/<meta property="og:image" content="([^"]+)"/,"Missing OG image");
   assert.ok(image.startsWith(canonical+"/images/seo/share-"),"Expected route-specific OG image");
