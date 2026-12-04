@@ -19,7 +19,7 @@ test("blog deliberately starts without invented posts", () => {
   assert.equal(BLOG_POSTS.length, 0);
   assert.deepEqual(filterBlogPosts("All"), []);
   assert.deepEqual(filterBlogPosts(BLOG_CATEGORIES[0]), []);
-  assert.deepEqual(VERIFIED_SOCIAL_PROFILES, []);
+  assert.deepEqual(VERIFIED_SOCIAL_PROFILES, [{ network: "instagram", url: "https://www.instagram.com/therouchecafe/" }]);
 });
 
 const valid = {
