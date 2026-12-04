@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { pageStructuredData } from "@/lib/page-schema";
 import { notFound } from "next/navigation";
 import CafeSite from "@/components/CafeSite";
 import { shareImageFor } from "@/lib/seo-images";
 import { PAGE_TITLES } from "@/lib/routes";
 import { resolveSiteRoute } from "@/lib/content-routes";
 import { ContentPage } from "@/components/pages/ContentPage";
-import { canonicalFor, descriptionFor, productionBaseUrl, shouldIndex } from "@/lib/seo";
+import { canonicalFor, descriptionFor, productionBaseUrl, shouldIndex, safeJsonLd } from "@/lib/seo";
 
 type PageProps = { params: Promise<{ slug?: string[] }> };
 
@@ -56,5 +57,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function SitePage({ params }: PageProps) {
   const { slug = [] } = await params;
   const route = resolveRoute(slug);
-  return route.kind === "legacy" ? <CafeSite /> : <CafeSite><ContentPage route={route}/></CafeSite>;
+  const schema = pageStructuredData(route, productionBaseUrl());
+  return <>{schema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }}/>}{route.kind === "legacy" ? <CafeSite /> : <CafeSite><ContentPage route={route}/></CafeSite>}</>;
 }
