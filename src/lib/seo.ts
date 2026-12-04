@@ -8,7 +8,7 @@ export const PUBLIC_ROUTES = ["/", "/about", "/menu", "/reservation", "/gallery"
 export const PRIVATE_ROUTES = ["/cart", "/checkout"] as const;
 
 const DESCRIPTIONS: Record<PageKey, string> = {
-  home: "Discover The Rouché Café in Prayagraj, Uttar Pradesh. Explore our café atmosphere, refreshments and WhatsApp table reservation requests.",
+  home: "Visit The Rouché Café, an open-air café at Prayag Chaupati in Prayagraj. Browse the menu, get directions or request a table on WhatsApp.",
   about: "Learn about The Rouché Café in Prayagraj, a welcoming place for coffee, food and spending time together.",
   menu: "Explore coffee, mocktails, Indian mains, pizzas, thalis and desserts with prices at The Rouché Café in Prayagraj.",
   reservation: "Request a table at The Rouché Café in Prayagraj through WhatsApp. Preferred dates and times require confirmation by café staff.",
@@ -58,12 +58,19 @@ export function cafeStructuredData(base: URL | null = productionBaseUrl()): Reco
     "@context": "https://schema.org",
     "@type": "CafeOrCoffeeShop",
     name: CAFE.name,
-    description: "Café and restaurant in Prayagraj, Uttar Pradesh.",
-    ...(base ? { url: base.toString(), logo: new URL("/rouche-logo.webp", base).toString() } : {}),
+    description: "Open-air café and restaurant at Prayag Chaupati in Prayagraj, Uttar Pradesh.",
+    ...(base ? {
+      "@id": new URL("/#cafe", base).toString(),
+      url: base.toString(),
+      logo: new URL("/rouche-logo.webp", base).toString(),
+      image: new URL("/images/cafe/exterior.webp", base).toString(),
+      hasMenu: new URL("/menu", base).toString(),
+    } : {}),
     telephone: "+" + CAFE.whatsapp,
     hasMap: CAFE.mapUrl,
     address: {
       "@type": "PostalAddress",
+      streetAddress: CAFE.addressLine,
       addressLocality: "Prayagraj",
       addressRegion: "Uttar Pradesh",
       addressCountry: "IN",

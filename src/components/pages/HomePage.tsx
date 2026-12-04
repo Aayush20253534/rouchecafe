@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Armchair, Coffee, Heart, Info, UtensilsCrossed } from "lucide-react";
+import { ArrowRight, Bean, Heart, Leaf, UtensilsCrossed } from "lucide-react";
 import { CAFE, PHOTOS, menu, money } from "@/lib/site";
 import { FeatureStrip, Hero, Photo, SectionHeading, ButtonLink } from "@/components/ui/CafePrimitives";
 import { BotanicalSprig, CoffeeBeanRule } from "@/components/ui/CafeDecorations";
@@ -15,7 +15,7 @@ export function HomePage() {
         <Hero
           eyebrow="Good Coffee, Brighter Days"
           title="THE ROUCHÉ CAFÉ"
-          description="A cozy café and restaurant where great food, artisan coffee, and warm ambience come together for perfect moments."
+          description="Coffee, food and open-air seating at Prayag Chaupati, Prayagraj."
           image="/images/rouche-cafe-hero.png"
           center
         >
@@ -25,9 +25,9 @@ export function HomePage() {
       </div>
 
       <FeatureStrip features={[
-        { icon: <Coffee />, title: "ARTISAN COFFEE", desc: "Freshly brewed, rich in flavour" },
+        { icon: <Bean />, title: "ARTISAN COFFEE", desc: "Freshly brewed, rich in flavour" },
         { icon: <UtensilsCrossed />, title: "DELICIOUS FOOD", desc: "Curated bites for every craving" },
-        { icon: <Armchair />, title: "COZY AMBIENCE", desc: "A perfect space to relax, work or meet" },
+        { icon: <Leaf />, title: "COZY AMBIENCE", desc: "Open-air seating and warm evening lighting" },
         { icon: <Heart />, title: "MADE WITH LOVE", desc: "Quality ingredients and heartfelt service" },
       ]}/>
 
@@ -57,6 +57,7 @@ export function HomePage() {
             <Photo src={PHOTOS.special} alt="Illustrative plated café dish" className="trc-chef-photo"/>
             <div className="trc-chef-content">
               <span className="script">Chef&apos;s Special</span>
+              <small>Illustrative image</small>
               <h3>MADE FOR EVERY CRAVING</h3>
               <p>Discover freshly prepared favourites and the taste of thoughtful ingredients.</p>
               <Link className="trc-chef-link" href="/menu">
@@ -99,6 +100,30 @@ export function HomePage() {
             <p>Whether it&apos;s a coffee date, a casual meet-up, or a special celebration, we&apos;d love to host you.</p>
           </div>
           <QuickTableRequest/>
+        </div>
+      </section>
+
+      <section className="section page-width trc-visit" aria-labelledby="trc-visit-title">
+        <div>
+          <span className="overline">PLAN YOUR VISIT</span>
+          <h2 id="trc-visit-title">Visiting The Rouché Café</h2>
+          <a className="trc-visit-directions" href={CAFE.mapUrl} target="_blank" rel="noopener noreferrer">
+            Get directions <ArrowRight size={17} aria-hidden="true"/>
+          </a>
+        </div>
+        <div className="trc-visit-answers">
+          <details open>
+            <summary>Where is The Rouché Café?</summary>
+            <p>Find us at {CAFE.addressLine}, {CAFE.location}. Use the directions link for the Maps pin.</p>
+          </details>
+          <details>
+            <summary>What is the café like?</summary>
+            <p>Expect open-air seating, greenery, coffee and casual dining. See the <Link href="/gallery">café gallery</Link> and <Link href="/menu">browse the menu</Link> before you visit.</p>
+          </details>
+          <details>
+            <summary>Can I reserve a table?</summary>
+            <p><Link href="/reservation">Request a table</Link> through WhatsApp. Your booking is confirmed only after the café responds.</p>
+          </details>
         </div>
       </section>
     </div>

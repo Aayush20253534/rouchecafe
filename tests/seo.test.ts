@@ -48,7 +48,7 @@ test("public routes have titles and meaningful descriptions", () => {
   }
 });
 
-test("structured data avoids unconfirmed ratings, fees, hours or addresses", () => {
+test("structured data publishes the supplied location without inventing ratings, fees or hours", () => {
   const schema = cafeStructuredData(productionBaseUrl("https://rouchecafe.vercel.app"));
   assert.equal(schema["@type"], "CafeOrCoffeeShop");
   assert.equal(schema["telephone"], "+" + CAFE.whatsapp);
@@ -57,7 +57,8 @@ test("structured data avoids unconfirmed ratings, fees, hours or addresses", () 
   assert.equal(schema["aggregateRating"], undefined);
   assert.equal(schema["openingHours"], undefined);
   assert.equal(schema["priceRange"], undefined);
-  assert.equal(schema["streetAddress"], undefined);
-  assert.equal(schema["menu"], undefined);
+  assert.equal((schema["address"] as Record<string, unknown>)["streetAddress"], CAFE.addressLine);
+  assert.equal((schema["address"] as Record<string, unknown>)["postalCode"], undefined);
+  assert.equal(schema["hasMenu"], "https://rouchecafe.vercel.app/menu");
   assert.ok(!safeJsonLd({ x: "</script><script>alert(1)</script>" }).includes("</script>"));
 });

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Armchair, Menu, ShoppingCart, X } from "lucide-react";
+import { CalendarDays, Menu, ShoppingCart, X } from "lucide-react";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { HEADER_NAVIGATION } from "@/lib/navigation";
 
@@ -89,7 +89,7 @@ export function SiteHeader({ cartCount }: { cartCount: number }) {
         )}
         <div className="header-actions">
           <Link href="/reservation" className="book-button" onClick={() => setMenuOpen(false)}>
-            <Armchair size={18} aria-hidden="true"/>
+            <CalendarDays size={18} aria-hidden="true"/>
             <span>BOOK A TABLE</span>
           </Link>
           <Link href="/cart" className="cart-icon"

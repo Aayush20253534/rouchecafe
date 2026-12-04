@@ -5,7 +5,7 @@ import Link from "next/link";
 import {
   ArrowLeft, ArrowRight, CalendarDays, CheckCircle2, ClipboardList,
   Clock3, Info, MapPin, MessageCircle, ShoppingBag, ShoppingCart,
-  ShieldCheck, Truck, Users, Leaf, Coffee,
+  ShieldCheck, Truck, Users, Leaf, Bean,
 } from "lucide-react";
 import { CAFE, menu, PHOTOS, waLink } from "@/lib/site";
 import { availablePreferenceSlots } from "@/lib/reservations";
@@ -260,7 +260,7 @@ export function CheckoutPage({ cart }: Props) {
         { icon: <Truck/>, title: "CONVENIENT", desc: "Pickup and delivery requests" },
         { icon: <ShieldCheck/>, title: "NO ONLINE PAYMENT", desc: "Confirm with café directly" },
         { icon: <Leaf/>, title: "QUALITY INGREDIENTS", desc: "Food prepared with care" },
-        { icon: <Coffee/>, title: "SERVED WITH LOVE", desc: "A warm café experience" },
+        { icon: <Bean/>, title: "SERVED WITH LOVE", desc: "A warm café experience" },
       ]}/>
     </div>
   );

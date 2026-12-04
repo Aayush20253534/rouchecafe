@@ -146,3 +146,34 @@ a, button, input, select, textarea, summary { -webkit-tap-highlight-color: rgba(
   .feature { gap: 6px; padding-inline: 4px; }
   .hero-actions .btn { white-space: normal; }
 }
+
+/* Compact front door: the headline and actions must fit without hard clipping. */
+.trc-home .hero { min-height: clamp(420px, 65svh, 570px); }
+.trc-home .hero-center .hero-copy { padding-block: clamp(30px, 5.5svh, 56px); }
+.trc-home .hero .script { font-size: clamp(32px, 3.2vw, 49px); line-height: 1.12; }
+.trc-home .hero h1 { font-size: clamp(46px, 5vw, 76px); line-height: .96; margin-bottom: 14px; }
+.trc-home .hero-copy > p { font-size: clamp(18px, 1.5vw, 24px); margin-bottom: 18px; }
+.trc-home .hero-rule { margin-block: 7px 12px; }
+.trc-home .hero-actions { gap: 12px; }
+.feature-strip .feature-icon { width: 42px; height: 42px; border-color: #e7c27b66; }
+.feature-strip .feature-icon svg { width: 22px; height: 22px; stroke-width: 1.65; }
+
+.site-footer .footer-main { grid-template-columns: 1.15fr .7fr 1fr 1.2fr; gap: clamp(16px, 2.4vw, 35px); }
+.site-footer .footer-brand > em { white-space: normal; }
+.site-footer .footer-main > div { min-width: 0; }
+.trc-visit { display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: clamp(24px, 6vw, 84px); }
+.trc-visit-directions { display: inline-flex; align-items: center; gap: 8px; color: var(--forest); text-decoration: underline; text-underline-offset: 4px; }
+.trc-visit-answers details { padding-block: 12px; border-bottom: 1px solid var(--border); }
+.trc-visit-answers summary { cursor: pointer; font-weight: 700; }
+.trc-visit-answers p { margin: 7px 0 0; }
+.trc-visit-answers p a { text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 767px) {
+  #main .trc-home .hero { min-height: 0; }
+  #main .trc-home .hero .hero-copy { padding-block: 25px 13px; }
+  .trc-home .hero h1 { font-size: clamp(38px, 10.2vw, 58px); }
+  .trc-home .hero-copy > p { margin-bottom: 13px; }
+  .site-footer .footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .site-footer .footer-brand, .site-footer .footer-main > div:last-child { grid-column: 1 / -1; }
+  .trc-visit { grid-template-columns: minmax(0, 1fr); }
+}
