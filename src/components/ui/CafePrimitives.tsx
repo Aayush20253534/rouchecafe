@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { waLink } from "@/lib/site";
+import { seoImageDimensions } from "@/lib/seo-images";
 
 export function Pill({ children, className = "" }: { children: ReactNode; className?: string }) {
   return <span className={["section-pill", className].filter(Boolean).join(" ")}>{children}</span>;
@@ -31,13 +32,14 @@ export function Photo({
   loading?: "eager" | "lazy";
   sizes?: string;
 }) {
+  const dimensions = seoImageDimensions(src) ?? { width: 1200, height: 900 };
   return (
     <Image
       src={src}
       alt={alt}
       className={className}
-      width={1200}
-      height={900}
+      width={dimensions.width}
+      height={dimensions.height}
       sizes={sizes}
       priority={loading === "eager"}
       loading={loading === "eager" ? undefined : "lazy"}
