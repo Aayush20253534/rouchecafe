@@ -20,6 +20,8 @@ jobs:
         run: npm run typecheck
       - name: Unit and SEO regression tests
         run: npm test
+      - name: IndexNow regression tests
+        run: node --test scripts/indexnow.test.mjs
       - name: Unconfigured build (fail-closed SEO)
         run: npm run build
       - name: Route and SEO smoke tests

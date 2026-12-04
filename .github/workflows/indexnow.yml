@@ -1,0 +1,37 @@
+name: IndexNow production notifications
+on:
+  repository_dispatch:
+    types: [vercel.deployment.promoted, vercel.deployment.success]
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: indexnow-production
+  cancel-in-progress: false
+jobs:
+  notify:
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'repository_dispatch' || (github.event.client_payload.environment == 'production' && github.event.client_payload.project.id == 'prj_6FTAZH8VIGhsU5fllTQ2x0MgyUri'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test scripts/indexnow.test.mjs
+      - uses: actions/cache/restore@v4
+        with:
+          path: .indexnow-state
+          key: indexnow-prod-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: indexnow-prod-v1-
+      - name: Compare live canonical pages and notify IndexNow
+        run: node scripts/indexnow.mjs
+      - uses: actions/cache/save@v4
+        with:
+          path: .indexnow-state
+          key: indexnow-prod-v1-${{ github.run_id }}-${{ github.run_attempt }}

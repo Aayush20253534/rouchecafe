@@ -1,0 +1,7 @@
+# IndexNow — Rouché Café
+
+The public ownership key is served at /8972d0241b494e8a9dee93159cf71d08.txt. No secret or additional account is required. The GitHub workflow **IndexNow production notifications** runs on Vercel production promotion/success events, with a daily fallback and a manual Run workflow option on main.
+
+It checks the live key, robots.txt, sitemap, canonical URLs and indexability before notifying the shared IndexNow endpoint. It compares fingerprints of rendered HTML (excluding hydration scripts, resource hints and styling) to the last accepted snapshot. The initial run submits the live sitemap URLs; subsequent runs submit only detected additions, changed content and confirmed removals. The cache is saved only after all batches are accepted (HTTP 200 or 202); cache eviction may cause a fresh baseline submission. Same-path binary asset-only edits may not change the HTML fingerprint. A daily fallback catches missed deployment events. No previews, utility pages or sitemap/verification files are submitted. Unexpected errors fail the run rather than claiming success.
+
+Run `node --test scripts/indexnow.test.mjs` for local unit tests. Run `node scripts/indexnow.mjs --dry-run` to check live availability without notifying search engines (no snapshot write). The workflow uses the public domain, not a preview build. In Bing Webmaster Tools, open IndexNow to monitor receipts. Acceptance does not guarantee indexing, rankings or AI citations. Google does not use IndexNow as a replacement for Search Console.
