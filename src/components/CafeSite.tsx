@@ -24,7 +24,7 @@ import { ButtonLink } from "@/components/ui/CafePrimitives";
 
 const knownItemIds = new Set(menu.map((item) => item.id));
 
-export default function CafeSite() {
+export default function CafeSite({ children }: { children?: ReactNode }) {
   const pathname = usePathname();
   const [cart, setCart] = useState<Cart>({});
   const [hydrated, setHydrated] = useState(false);
@@ -77,7 +77,7 @@ export default function CafeSite() {
     <>
       <SiteHeader cartCount={count}/>
       <main id="main" tabIndex={-1}>
-        {current[route] || (
+        {children ?? current[route] ?? (
           <section className="section page-width not-found">
             <h1>Page not found</h1>
             <ButtonLink href="/">RETURN HOME</ButtonLink>
