@@ -4,7 +4,7 @@ Canonical origin: https://www.rouchecafe.com. Repository: Aayush20253534/rouchec
 
 ## Indexing inventory
 
-Submit https://www.rouchecafe.com/sitemap.xml in the rouchecafe.com Search Console property. Inspect the following eight canonical URLs individually after the latest deployment passes live verification:
+Submit https://www.rouchecafe.com/sitemap.xml in the rouchecafe.com Search Console property. Inspect the following ten canonical URLs individually after the latest deployment passes live verification:
 
 - https://www.rouchecafe.com/
 - https://www.rouchecafe.com/about
@@ -14,6 +14,8 @@ Submit https://www.rouchecafe.com/sitemap.xml in the rouchecafe.com Search Conso
 - https://www.rouchecafe.com/open-air-cafe-prayagraj
 - https://www.rouchecafe.com/coffee-shop-prayagraj
 - https://www.rouchecafe.com/faq
+- https://www.rouchecafe.com/cafe-gatherings-prayagraj
+- https://www.rouchecafe.com/prayag-chaupati-cafe-visit
 
 Do not request indexing for /cart, /checkout, demo /menu or the unpublished /blog. /home permanently redirects. Conditional routes remain 404 until meaningful verified content is published. Do not submit llms.txt or share images as separate landing pages.
 
@@ -53,3 +55,7 @@ Run npm run images:seo to regenerate the five crops and ten route-specific share
 Phases 1–16 are implemented in main. Phase 17 records observed deployment configuration and provides a repeatable live verification command/workflow; complete public HTTP, browser and CI sign-off remains outstanding. Phase 18 is this documentation handoff. Unverified owner-dependent information remains intentionally unpublished.
 
 For GA4 activation and key events see [GA4 setup](GA4_SETUP.md).
+
+## Phases 19–23
+
+[Technical audit](PHASE19_AUDIT.md), [keyword expansion](PHASE20_EXPANSION.md), [off-page SEO](PHASE21_OFFPAGE.md), [AEO/GEO](PHASE22_AEO_GEO.md), [measurement](PHASE23_MONITORING.md). The weekly public audit archives actual HTTP results. Private dashboard data and acquired backlinks are not available from repository code; review with the owner.

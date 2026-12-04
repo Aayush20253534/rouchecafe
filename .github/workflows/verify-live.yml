@@ -1,12 +1,14 @@
 name: Verify live café SEO
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '35 4 * * 1'
 permissions:
   contents: read
 jobs:
   public-verification:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -15,8 +17,22 @@ jobs:
         with:
           node-version: '22'
       - name: Verify live canonical site without authentication or secrets
-        run: node scripts/verify-production.mjs --live
+        run: |
+          set -o pipefail
+          node scripts/verify-production.mjs --live 2>&1 | tee live-seo.log
 
       - name: Check public crawler responses and ownership files
         if: always()
-        run: node scripts/audit-crawlers.mjs
+        run: |
+          set -o pipefail
+          node scripts/audit-crawlers.mjs 2>&1 | tee crawler-audit.log
+
+      - name: Archive audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-seo-audit-${{ github.run_id }}
+          path: |
+            live-seo.log
+            crawler-audit.log
+          retention-days: 30
