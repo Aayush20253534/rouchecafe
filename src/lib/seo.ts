@@ -1,5 +1,5 @@
 import { CAFE } from "@/lib/site";
-import { BLOG_POSTS } from "@/data/blog";
+import { publishedBlogPosts } from "@/data/blog";
 import { GALLERY_ITEMS } from "@/data/gallery";
 import { VERIFIED_SOCIAL_PROFILES } from "@/lib/social";
 import type { PageKey } from "@/lib/routes";
@@ -50,7 +50,7 @@ export function shouldIndex(route: PageKey, configuredUrl: URL | null = producti
   if (!configuredUrl || route === "cart" || route === "checkout") return false;
   if (route === "menu" && CAFE.demoMenu) return false;
   if (route === "gallery" && !GALLERY_ITEMS.some((item) => !item.placeholder)) return false;
-  if (route === "blog" && BLOG_POSTS.length === 0) return false;
+  if (route === "blog" && publishedBlogPosts().length === 0) return false;
   return true;
 }
 

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowUpRight, Clock3, MapPin, MessageCircle, Phone, Instagram, Facebook, Youtube, Linkedin } from "lucide-react";
 import { VERIFIED_SOCIAL_PROFILES } from "@/lib/social";
 import { CAFE, waLink } from "@/lib/site";
-import { BLOG_POSTS } from "@/data/blog";
+import { publishedBlogPosts } from "@/data/blog";
 import { MAIN_NAVIGATION } from "@/lib/navigation";
 import { BrandLogo } from "@/components/ui/BrandLogo";
 import { OpenWhatsApp } from "@/components/ui/CafePrimitives";
@@ -47,9 +47,12 @@ export function SiteFooter() {
         <div>
           <h3><ArrowUpRight size={16} aria-hidden="true"/> QUICK LINKS</h3>
           <nav aria-label="Footer navigation">
-            {MAIN_NAVIGATION.filter(({ href }) => href !== "/blog" || BLOG_POSTS.length > 0).map(({ href, label }) => (
+            {MAIN_NAVIGATION.filter(({ href }) => href !== "/blog" || publishedBlogPosts().length > 0).map(({ href, label }) => (
               <Link key={href} href={href}>{label}</Link>
             ))}
+            <Link href="/open-air-cafe-prayagraj">Open-air experience</Link>
+            <Link href="/coffee-shop-prayagraj">Coffee experience</Link>
+            <Link href="/faq">Visitor FAQ</Link>
           </nav>
         </div>
         <div>

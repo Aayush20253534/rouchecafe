@@ -10,6 +10,7 @@ import "./ordering.css";
 import "./reservation.css";
 import "./showcase.css";
 import "./quality.css";
+import "./seo-content.css";
 
 const siteUrl = productionBaseUrl();
 

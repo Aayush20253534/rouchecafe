@@ -1,0 +1,22 @@
+/* Phase 3: shared server-rendered content layout; inherits existing brand tokens. */
+.seo-content-page { color: var(--ink); }
+.seo-breadcrumb { font-size: .9rem; color: var(--muted); margin-bottom: 1.5rem; overflow-wrap: anywhere; }
+.seo-content-page a:not(.btn) { color: var(--forest); text-decoration: underline; text-underline-offset: .2em; }
+.seo-content-hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(1.5rem, 5vw, 5rem); padding: clamp(1.25rem, 3vw, 3rem); background: var(--cream2); border: 1px solid var(--border); border-radius: var(--radius-card); }
+.seo-content-hero h1 { font-family: var(--font-heading); font-size: clamp(2.1rem, 5vw, 4.5rem); line-height: 1.05; margin: .7rem 0 1rem; }
+.seo-content-hero p { color: var(--muted); line-height: 1.7; }
+.seo-content-hero img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-card); }
+.seo-content-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+.seo-content-section { max-width: 900px; margin: clamp(2rem, 5vw, 4rem) auto; line-height: 1.75; }
+.seo-content-section h2 { font-family: var(--font-heading); font-size: clamp(1.65rem, 3vw, 2.65rem); line-height: 1.15; margin-bottom: .8rem; }
+.seo-content-section p { margin: .75rem 0; }
+.seo-content-section > img { display: block; width: min(100%, 640px); height: auto; margin: 1.5rem 0; border-radius: var(--radius-card); }
+.seo-question { border-bottom: 1px solid var(--border); padding: 1.2rem 0; }
+.seo-question h2 { font-size: clamp(1.3rem, 2.5vw, 1.9rem); }
+.seo-content-visit { padding: clamp(1.2rem, 3vw, 2.5rem); background: var(--cream2); border-radius: var(--radius-card); }
+.seo-category-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 1rem; }
+.seo-category-grid article { padding: 1rem; border: 1px solid var(--border); border-radius: var(--radius-card); }
+.seo-category-grid img { width: 100%; height: auto; border-radius: var(--radius-sm); }
+.seo-discovery-links { display: flex; flex-wrap: wrap; gap: .8rem 1.4rem; margin: 1.2rem 0; }
+.seo-discovery-links a { color: var(--forest); text-decoration: underline; text-underline-offset: .2em; }
+@media (max-width: 720px) { .seo-content-hero { grid-template-columns: 1fr; } .seo-content-actions .btn { max-width: 100%; white-space: normal; } }
