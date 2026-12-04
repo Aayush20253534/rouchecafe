@@ -1,11 +1,12 @@
 import type { MetadataRoute } from "next";
 import { PUBLIC_ROUTES, productionBaseUrl, shouldIndex } from "@/lib/seo";
 import { isPageKey } from "@/lib/routes";
+import { contentRoutes } from "@/lib/content-routes";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = productionBaseUrl();
   if (!base) return [];
-  return PUBLIC_ROUTES.flatMap((path) => {
+  const legacy = PUBLIC_ROUTES.flatMap((path) => {
     const key = path === "/" ? "home" : path.slice(1);
     if (!isPageKey(key) || !shouldIndex(key, base)) return [];
     return [{
@@ -14,4 +15,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: path === "/" ? 1 : 0.65,
     }];
   });
+  return [...legacy, ...contentRoutes().map(route => ({ url: new URL(route.path, base).toString(), ...(route.kind === "article" ? { lastModified: route.post.datePublished } : {}) }))];
 }
