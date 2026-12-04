@@ -1,0 +1,13 @@
+import { CAFE } from "@/lib/site";
+type FAQ = { id: string; group: "visit" | "booking" | "food"; question: string; answer: string; link?: { href: string; label: string } };
+export const VISITOR_FAQS: readonly FAQ[] = [
+  { id: "location", group: "visit", question: "Where is The Rouché Café located?", answer: `The Rouché Café is at ${CAFE.addressLine}, ${CAFE.location}, India. Use the official map pin for directions.`, link: {href:"/contact",label:"Get directions"} },
+  { id: "outdoor", group: "visit", question: "Is Rouché Café an open-air café?", answer: "Yes. The café has open-air seating and greenery.", link: {href:"/open-air-cafe-prayagraj",label:"Explore the outdoor experience"} },
+  { id: "hours", group: "visit", question: "What are the opening hours?", answer: `Call ${CAFE.displayPhone} to confirm the hours for your chosen day; published hours are not yet confirmed.`, link: {href:"/contact",label:"Contact the café"} },
+  { id: "reservation", group: "booking", question: "How do I reserve a table?", answer: "Send your preferred date, time and party size using the reservation form via WhatsApp. A booking is final only after the café confirms your request.", link: {href:"/reservation",label:"Request a table"} },
+  { id: "group", group: "booking", question: "Can I visit with friends, family or for a coffee date?", answer: "Yes, enquire about seating for your group. Check party size and any special arrangements with the café before visiting.", link: {href:"/reservation",label:"Plan your visit"} },
+  { id: "weather", group: "visit", question: "Can outdoor seating be affected by weather?", answer: "Outdoor seating can depend on weather and availability. Contact the café if you need a particular seating arrangement.", link: {href:"/contact",label:"Check seating"} },
+  { id: "menu", group: "food", question: "Where can I find the menu and prices?", answer: CAFE.demoMenu ? "The online menu is a preview. Contact the café for current dishes, prices and availability." : "Browse the menu and confirm current availability with the café.", link: {href:"/menu",label:"Browse the menu"} },
+  { id: "coffee", group: "food", question: "Can I visit for coffee?", answer: "The Rouché Café is a café and casual dining venue in Prayagraj. Contact the team to confirm the drinks available for your visit.", link: {href:"/coffee-shop-prayagraj",label:"Explore the coffee experience"} },
+  { id: "facilities", group: "food", question: "Is parking, takeaway or a celebration package available?", answer: "These details need confirmation for your visit. Ask the café about parking, accessibility, takeaway or celebration requirements.", link: {href:"/contact",label:"Contact the café"} },
+];
