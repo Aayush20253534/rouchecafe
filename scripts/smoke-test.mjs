@@ -50,9 +50,9 @@ try {
   await check("/blog/coffee-break-in-prayagraj", 404);
   await check("/faq/extra", 404);
   await check("/celebrations", 404);
-  await check("/open-air-cafe-prayagraj", 200, ["Outdoor Seating", "Enjoy coffee outdoors", "noindex"]);
-  await check("/coffee-shop-prayagraj", 200, ["A coffee break in Prayagraj", "noindex"]);
-  await check("/faq", 200, ["Where is The Rouché Café located?", "How do I reserve a table?", "noindex"]);
+  await check("/open-air-cafe-prayagraj", 200, ["Outdoor Seating", "Enjoy coffee outdoors", "seo-outdoor-hero", "seo-occasion-grid", "seo-visit-panel", "noindex"]);
+  await check("/coffee-shop-prayagraj", 200, ["A coffee break in Prayagraj", "seo-coffee-hero", "Choose a drink for your taste", "seo-drink-grid", "noindex"]);
+  await check("/faq", 200, ["Where is The Rouché Café located?", "How do I reserve a table?", 'id="faq-visit"', 'id="faq-booking"', 'id="faq-food"', "seo-faq-layout", "CHAT ON WHATSAPP", "noindex"]);
   await check("/robots.txt", 200, ["Disallow: /"]);
   const sitemap = await check("/sitemap.xml", 200);
   assert.ok(!sitemap.body.includes("localhost"), "Sitemap must never publish localhost URLs");
