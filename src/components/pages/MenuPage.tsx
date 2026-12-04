@@ -126,7 +126,7 @@ export function MenuPage({ add, cart, change }: Props) {
         <SectionHeading eyebrow="OUR MENU" title={CAFE.demoMenu ? "Browse Your Favourites" : "Browse & Order Your Favourites"} />
         <CoffeeBeanRule className="trc-menu-heading-rule"/>
 
-        <p className="demo-note">{CAFE.demoMenu ? "Online ordering is not available yet. You can browse the menu and preview a cart. " : ""}Images illustrate the dishes; plating may vary.</p>
+        <p className="demo-note">{CAFE.demoMenu ? "This is a sample menu. Confirm current dishes and prices with the café. Online ordering is not available yet. " : ""}Images illustrate the dishes; plating may vary.</p>
 
         <div className="trc-menu-toolbar">
           <label className="trc-menu-search">

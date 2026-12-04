@@ -36,6 +36,7 @@ export function HomePage() {
         <Link href="/menu" className="trc-section-action">
           VIEW FULL MENU <ArrowRight size={17} aria-hidden="true" />
         </Link>
+        {CAFE.demoMenu && <p className="demo-note">Sample dishes. Check with the café for the current menu and prices.</p>}
         <div className="trc-signature-grid">
           {signatureItems.map((item) => (
             <article className="trc-signature-card" key={item.id}>
@@ -44,7 +45,7 @@ export function HomePage() {
                 <div className="trc-signature-copy">
                   <h3>{item.name}</h3>
                   <p>{item.description}</p>
-                  <strong>{money(item.price)}</strong>
+                  {!CAFE.demoMenu && <strong>{money(item.price)}</strong>}
                 </div>
               </Link>
             </article>
@@ -118,7 +119,15 @@ export function HomePage() {
           </details>
           <details>
             <summary>What is the café like?</summary>
-            <p>Expect open-air seating, greenery, coffee and casual dining. See the <Link href="/gallery">café gallery</Link> and <Link href="/menu">browse the menu</Link> before you visit.</p>
+            <p>Expect open-air seating, greenery, coffee and casual dining. See the <Link href="/gallery">café gallery</Link> before you visit.</p>
+          </details>
+          <details>
+            <summary>What are the opening hours?</summary>
+            <p>Call <a href={"tel:+" + CAFE.whatsapp}>{CAFE.displayPhone}</a> to confirm today&apos;s hours before you visit.</p>
+          </details>
+          <details>
+            <summary>Where can I find the current menu?</summary>
+            <p><Link href="/menu">Browse the menu preview</Link>, then contact the café for current dishes, prices and availability.</p>
           </details>
           <details>
             <summary>Can I reserve a table?</summary>
