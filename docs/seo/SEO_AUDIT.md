@@ -10,7 +10,7 @@ Production origin: https://www.rouchecafe.com. Vercel project rouchecafe has ver
 
 Previously, missing/invalid NEXT_PUBLIC_SITE_URL caused productionBaseUrl() to return null; sitemap.ts then returned an empty list and robots.ts blocked all crawling. Baseline commit 3a95f8e already adds a production-only fallback, rejects preview/development and Vercel alias origins, and normalizes the apex. Preserve that work. The old sigma Vercel hostname has a permanent redirect in next.config.ts. Other deployment aliases need a live redirect/authentication check; do not redirect protected previews into production.
 
-Independent live HTTP verification was blocked: web retrieval was inaccessible and the execution environment could not resolve www.rouchecafe.com. READY status is not evidence that the public endpoints work. Actual root cause of any continuing live failure remains unconfirmed.
+Direct public HTTP retrieval from the execution environment was blocked by DNS/network restrictions. A subsequent authenticated Vercel fetch of the public custom domain succeeded on 2026-12-04 at 08:26 UTC: robots.txt HTTP 200 with Allow: /, Disallow: /api/, correct Sitemap line; sitemap.xml HTTP 200, application/xml, exactly the five expected canonical URLs. The prior empty sitemap is no longer present. No Googlebot-specific or GSC inspection was performed.
 
 ## Route and index inventory
 
@@ -34,17 +34,17 @@ Expected sitemap contains exactly five canonical URLs at current content state. 
 | Area | Evidence and state | Next action |
 | --- | --- | --- |
 | Routing | Next.js 15 / React 19 / TS; optional catch-all route resolves one segment using PAGE_TITLES. CafeSite selects components using pathname. Nested paths currently 404. | Add explicit route groups or validated content routing in Phase 3; preserve cart and form logic. |
-| Duplicate URL | Catch-all accepted both / and /home as home. | Phase 1 permanent redirect; smoke regression test. |
+| Duplicate URL | Live /home returned 200 with canonical pointing to /; the catch-all accepted both / and /home. | Phase 1 permanent redirect; smoke regression test. |
 | Metadata | generateMetadata supplies unique descriptions, canonical links, Googlebot directives and OG/Twitter data; most titles generic; same exterior share image. | Research keyword mapping first, then tune titles and unique share images. |
-| Sitemap and robots | Shared productionBaseUrl and shouldIndex, production fallback and content guards. Existing HTTP smoke tested only unconfigured staging. | Phase 1 adds regression tests of actual production/preview generator output and strengthens staging smoke. Verify deployed HTTP independently. |
-| Rendering | Root metadata/schema server-side; CafeSite is a client component importing all page components. Cart storage loads in effects; a client component is not proof that HTML is absent. | Inspect raw HTML and JS-disabled rendering; measure bundles; plan server-first content pages without changing working flows. |
+| Sitemap and robots | Shared productionBaseUrl and shouldIndex, production fallback and content guards. Existing HTTP smoke tested only unconfigured staging. | Phase 1 adds regression tests of actual production/preview generator output and strengthens staging smoke. Public custom-domain HTTP verified via Vercel; repeat after merge. |
+| Rendering | Root metadata/schema server-side; CafeSite is a client component importing all page components. Cart storage loads in effects; a client component is not proof that HTML is absent. | All nine live routes returned 200 with an H1 in returned HTML; five approved routes had index,follow and self canonical, four excluded routes had noindex,nofollow. JS-disabled browser testing and bundle measurement remain outstanding. |
 | Structured data | CafeOrCoffeeShop with stable #cafe ID, name, supplied address, phone, map and image. hasMenu withheld while demo. Social array empty. | Verify business facts and enrich only supported entity data; validate schema and visible content. |
 | Business data | site.ts: Prayag Chaupati, Sarojini Naidu Marg, Prayagraj, Uttar Pradesh; +91 99357 54959; supplied Maps short URL. Hours explicitly unknown in footer. | Confirm current NAP, postcode, coordinates, hours, facilities, social profiles and menu with owner/GBP. |
 | Content | Blog array empty, menu includes sample prices; ordering intentionally demo-restricted. Gallery contains 4 non-placeholder entries and one explicitly labelled AI illustration. | Preserve approval guards; obtain source material, audit image authenticity and rights. |
 | Assets | photos.ts references local WebP files; HomePage uses separate PNG hero; Next image formats AVIF/WebP enabled. | Inspect actual images, dimensions/bytes, mobile cropping, alt text and LCP; don't misrepresent generated visuals. |
 | Links | Shared navigation with footer links and reservation CTA; empty blog hidden; contact/map links present. | Maintain route-specific links once content clusters are approved; check for broken/orphan URLs on production. |
 | Responsive/accessibility | Header includes skip link, aria-current, expanded state, focus management and Escape handling; layout CSS and responsive navigation exist. | Real browser/device, keyboard, contrast and screen reader QA remains outstanding. |
-| Performance | Image optimization configured; client shell imports all page components. No measured field or Lighthouse results available. | Measure mobile LCP/INP/CLS and bundle size before optimization; do not invent scores. |
+| Performance | Image optimization configured; client shell imports all page components. No measured field or Lighthouse results available. Live /menu returned roughly 617k characters of HTML/embedded payload (not compressed transfer size); investigate in performance phase. | Measure mobile LCP/INP/CLS and bundle size before optimization; do not invent scores. |
 | CI | Website checks workflow installs dependencies, checks types, runs tests, builds and runs smoke. | Confirm PR CI; existing smoke assumes no production origin. New generator tests cover production without requiring a network. |
 | Documentation | README still references older deployment/repository and temporary photography; source now uses custom origin and local photo paths. | Use current Vercel settings and source as authority; update documentation as content approvals arrive. |
 | Local/global/AEO/GEO | Basic local entity and location copy exist, but no dedicated FAQ, article routes, approved social identifiers or keyword architecture. | Phase 2 research before further expansion. No ranking or citation guarantees. |
@@ -53,7 +53,7 @@ Expected sitemap contains exactly five canonical URLs at current content state. 
 
 Run npm ci, npm run typecheck, npm test, npm run build, npm run smoke. Verify CI rather than inferring success from a commit.
 
-On a network that resolves the public domain:
+Repeat these checks after merge from a network that resolves the public domain:
 
 ```sh
 curl -fsS https://www.rouchecafe.com/robots.txt
