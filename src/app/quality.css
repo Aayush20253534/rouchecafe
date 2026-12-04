@@ -148,7 +148,11 @@ a, button, input, select, textarea, summary { -webkit-tap-highlight-color: rgba(
 }
 
 /* Compact front door: the headline and actions must fit without hard clipping. */
-.trc-home .hero { min-height: clamp(420px, 65svh, 570px); }
+/* Budget enough height for the photo, with a glimpse of the feature strip. */
+@media (min-width: 768px) {
+  .trc-home .hero { min-height: clamp(430px, calc(100svh - 126px), 735px); }
+  .trc-home .hero-image img { object-position: center 55%; }
+}
 .trc-home .hero-center .hero-copy { padding-block: clamp(30px, 5.5svh, 56px); }
 .trc-home .hero .script { font-size: clamp(32px, 3.2vw, 49px); line-height: 1.12; }
 .trc-home .hero h1 { font-size: clamp(46px, 5vw, 76px); line-height: .96; margin-bottom: 14px; }
@@ -176,4 +180,17 @@ a, button, input, select, textarea, summary { -webkit-tap-highlight-color: rgba(
   .site-footer .footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .site-footer .footer-brand, .site-footer .footer-main > div:last-child { grid-column: 1 / -1; }
   .trc-visit { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Shared footer: quieter rules and a consistent, small line-icon system. */
+.site-footer { background: linear-gradient(130deg, #052e20, #06412e 60%, #052e20); }
+.site-footer .footer-main { padding-block: 6px 26px; }
+.site-footer .footer-main > div:not(:first-child) { border-left-color: #d5b47355; }
+.site-footer .footer-main h3 { display: flex; align-items: center; gap: 8px; line-height: 1.35; letter-spacing: .06em; }
+.site-footer .footer-main h3 svg { flex: none; stroke-width: 1.6; }
+.site-footer .social-links a { width: 34px; height: 34px; border-color: #e5bc7470; }
+.site-footer .footer-bottom { border-top-color: #d5b47360; }
+@media (max-width: 767px) {
+  .site-footer .footer-main > div:last-child { padding-top: 12px; border-top: 1px solid #d5b47355; }
+  .site-footer .footer-bottom { gap: 8px 15px; flex-wrap: wrap; }
 }
