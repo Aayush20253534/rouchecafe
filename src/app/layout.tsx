@@ -1,5 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { CafeAnalytics } from "@/components/CafeAnalytics";
+import { GoogleAnalytics } from "@/components/GoogleAnalytics";
+import { validMeasurementId } from "@/lib/ga4";
+import { contentRoutes } from "@/lib/content-routes";
+import { PUBLIC_ROUTES } from "@/lib/seo";
 import { CAFE } from "@/lib/site";
 import { cafeStructuredData, productionBaseUrl, safeJsonLd } from "@/lib/seo";
 import "./tailwind.css";
@@ -12,6 +16,7 @@ import "./reservation.css";
 import "./showcase.css";
 import "./quality.css";
 import "./seo-content.css";
+import "./analytics-consent.css";
 
 const siteUrl = productionBaseUrl();
 
@@ -36,6 +41,9 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const schema = safeJsonLd(cafeStructuredData(siteUrl));
+  const id = process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID;
+  const ga4 = Boolean(siteUrl) && process.env.NEXT_PUBLIC_ENABLE_GA4 === "true" && validMeasurementId(id) ? id : null;
+  const analyticsPaths = [...PUBLIC_ROUTES, ...contentRoutes().map(route => route.path)];
   return (
     <html lang="en-IN">
       <body>
@@ -44,7 +52,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           dangerouslySetInnerHTML={{ __html: schema }}
         />
         {children}
-        {siteUrl && process.env.NEXT_PUBLIC_ENABLE_ANALYTICS === "true" && <CafeAnalytics />}
+        {ga4 ? <GoogleAnalytics id={ga4} paths={analyticsPaths}/> : siteUrl && process.env.NEXT_PUBLIC_ENABLE_ANALYTICS === "true" && <CafeAnalytics />}
       </body>
     </html>
   );

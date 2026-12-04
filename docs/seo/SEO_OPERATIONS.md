@@ -51,3 +51,5 @@ Run npm run images:seo to regenerate the five crops and ten route-specific share
 ## Current sign-off
 
 Phases 1–16 are implemented in main. Phase 17 records observed deployment configuration and provides a repeatable live verification command/workflow; complete public HTTP, browser and CI sign-off remains outstanding. Phase 18 is this documentation handoff. Unverified owner-dependent information remains intentionally unpublished.
+
+For GA4 activation and key events see [GA4 setup](GA4_SETUP.md).

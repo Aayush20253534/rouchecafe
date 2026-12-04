@@ -168,6 +168,7 @@ export function ReservationPage() {
               {validReview ? (
                 <a className="trc-reservation-cta"
                   href={waLink(formatReservationRequest(details))}
+                  data-analytics-event="reservation_whatsapp_click"
                   target="_blank" rel="noopener noreferrer">
                   <MessageCircle size={19} aria-hidden="true"/>
                   OPEN WHATSAPP REQUEST <ArrowRight size={18} aria-hidden="true"/>

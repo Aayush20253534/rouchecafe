@@ -1,0 +1,5 @@
+.trc-analytics-consent{position:fixed;left:16px;bottom:16px;z-index:100;max-width:calc(100vw - 32px);font-family:var(--font-body);font-size:13px;color:#073e2b}
+.trc-analytics-panel{width:340px;max-width:100%;padding:16px;border:1px solid #c9a880;background:#fff9f0;border-radius:12px;box-shadow:0 8px 28px #0002}
+.trc-analytics-panel strong{font-size:15px}.trc-analytics-panel p{margin:8px 0;line-height:1.45}.trc-analytics-panel a{text-decoration:underline}
+.trc-analytics-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.trc-analytics-actions button,.trc-analytics-settings{border:1px solid #073e2b;background:#fff9f0;color:#073e2b;border-radius:6px;padding:8px 10px;font-size:12px;font-weight:600}
+.trc-analytics-settings{box-shadow:0 2px 8px #0001}
