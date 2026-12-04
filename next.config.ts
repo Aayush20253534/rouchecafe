@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   async redirects() {
     return [
+      { source: "/home", destination: "/", permanent: true },
       {
         source: "/:path*",
         has: [{ type: "host", value: "rouchecafe-sigma\\.vercel\\.app" }],

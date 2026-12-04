@@ -41,11 +41,15 @@ try {
   for (const path of routes) {
     await check(path, 200, ['<h1', "Rouché"]);
   }
+  const legacyHome = await fetch(base + "/home", { redirect: "manual", signal: AbortSignal.timeout(12000) });
+  assert.equal(legacyHome.status, 308, "Legacy /home must permanently redirect");
+  assert.equal(new URL(legacyHome.headers.get("location"), base).pathname, "/");
   await check("/does-not-exist", 404, ["This page is not on the menu"]);
   await check("/about/extra", 404);
   await check("/robots.txt", 200, ["Disallow: /"]);
   const sitemap = await check("/sitemap.xml", 200);
   assert.ok(!sitemap.body.includes("localhost"), "Sitemap must never publish localhost URLs");
+  assert.ok(!sitemap.body.includes("<loc>"), "Unconfigured builds must not publish sitemap entries");
   const homepage = await check("/", 200, ["application/ld+json", "maps.app.goo.gl"]);
   assert.ok(homepage.body.includes("noindex"), "Without a real production URL, the site should be noindex");
   await check("/cart", 200, ["noindex"]);

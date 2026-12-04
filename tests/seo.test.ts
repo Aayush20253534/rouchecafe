@@ -65,3 +65,34 @@ test("structured data publishes the supplied location without inventing ratings,
   assert.equal(schema["hasMenu"], undefined);
   assert.ok(!safeJsonLd({ x: "</script><script>alert(1)</script>" }).includes("</script>"));
 });
+
+
+test("production sitemap and robots agree on the approved canonical routes", async () => {
+  const priorUrl = process.env.NEXT_PUBLIC_SITE_URL;
+  const priorDeployment = process.env.VERCEL_ENV;
+  try {
+    delete process.env.NEXT_PUBLIC_SITE_URL;
+    process.env.VERCEL_ENV = "production";
+    const { default: sitemap } = await import("../src/app/sitemap");
+    const { default: robots } = await import("../src/app/robots");
+    const origin = "https://www.rouchecafe.com";
+    assert.deepEqual(sitemap().map((entry) => entry.url), [
+      origin + "/", origin + "/about", origin + "/reservation",
+      origin + "/gallery", origin + "/contact",
+    ]);
+    assert.equal(robots().sitemap, origin + "/sitemap.xml");
+    assert.deepEqual(robots().rules, [{ userAgent: "*", allow: "/", disallow: "/api/" }]);
+
+    process.env.NEXT_PUBLIC_SITE_URL = origin;
+    assert.equal(sitemap().length, 5);
+    process.env.VERCEL_ENV = "preview";
+    assert.deepEqual(sitemap(), []);
+    assert.deepEqual(robots().rules, [{ userAgent: "*", disallow: "/" }]);
+    assert.equal(robots().sitemap, undefined);
+  } finally {
+    if (priorUrl === undefined) delete process.env.NEXT_PUBLIC_SITE_URL;
+    else process.env.NEXT_PUBLIC_SITE_URL = priorUrl;
+    if (priorDeployment === undefined) delete process.env.VERCEL_ENV;
+    else process.env.VERCEL_ENV = priorDeployment;
+  }
+});
