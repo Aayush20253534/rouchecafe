@@ -21,6 +21,7 @@ import { BlogPage } from "@/components/pages/BlogPage";
 import { parseStoredCart, updateCartQuantity } from "@/lib/cart-storage";
 import { cartItemCount } from "@/lib/menu-utils";
 import { ButtonLink } from "@/components/ui/CafePrimitives";
+import { relatedLinks } from "@/lib/related-links";
 
 const knownItemIds = new Set(menu.map((item) => item.id));
 
@@ -61,6 +62,7 @@ export default function CafeSite({ children }: { children?: ReactNode }) {
   const count = useMemo(() => cartItemCount(cart), [cart]);
   const route = (pathname || "/").split("/").filter(Boolean)[0] || "home";
 
+  const links = relatedLinks(pathname || "/");
   const current: Record<string, ReactNode> = {
     home: <HomePage />,
     about: <AboutPage />,
@@ -83,6 +85,7 @@ export default function CafeSite({ children }: { children?: ReactNode }) {
             <ButtonLink href="/">RETURN HOME</ButtonLink>
           </section>
         )}
+        {links.length > 0 && <nav className="page-width seo-related-links" aria-label="Related visitor pages"><h2>Continue exploring</h2><div>{links.map(link => <Link key={link.href} href={link.href}>{link.label} <span aria-hidden="true">→</span></Link>)}</div></nav>}
       </main>
       <SiteFooter/>
       {toast && (
